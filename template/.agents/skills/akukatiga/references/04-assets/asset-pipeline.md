@@ -47,3 +47,9 @@ memakainya. Yang penting: satu file yang bisa dibuka creator.
 - Aset yang tidak dipakai scene jangan ditaruh di `assets/`; simpan di `_source/` kalau masih referensi.
 - Scene yang butuh objek baru setelah tahap 4 selesai: berhenti, tambah baris di `assets.md`, bangun
   asetnya, baru lanjut. Jangan menggambar objek dadakan di tengah build.
+- **Rasio tekstur label/dekal 3D wajib sama dengan bidang tempelnya.** Jangan menempel tekstur persegi
+  (`1024×1024`) secara penuh ke `<planeGeometry>` yang memanjang/pipih — teks dan logo akan ketarik gepeng.
+  Buat kanvas tekstur sesuai rasio bidang (misal `1024×280` untuk bidang `3,66:1`), atau atur crop UV
+  (`texture.repeat` + `texture.offset`) agar rasio piksel tetap `1:1`.
+- **Cek tumpang-tindih trim vs lubang/recess di GLB.** Sebelum export di `build_assets.mjs`, pastikan trim
+  dekoratif atau lapisan atas tidak menutupi lubang, jendela, atau dial yang lebih rendah di sumbu Y/Z.

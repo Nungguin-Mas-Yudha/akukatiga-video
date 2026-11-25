@@ -91,3 +91,4 @@ each side, so the seam can be judged too.
 - The builder reviewing its own work. It is the one reader guaranteed to forgive it.
 - Running the comic test with the caption visible. The caption carries the story; the test is whether the pictures do.
 - Passing a check by gaming it (a constant flicker to raise "motion"). The motion must be the meaning moving.
+- Mapping a square texture (`1024×1024`) onto a non-square 3D `<planeGeometry>` without matching canvas aspect ratio or UV `repeat`/`offset` — text and logos stretch/squash (`gepeng`). Always verify 3D decal aspect ratios and recessed holes/wells against trims in close-up stills.

@@ -40,15 +40,42 @@ import {
   VolumeIcon,
 } from "./icons";
 
+function readSlugFromPath(pathname: string): string | null {
+  const seg = pathname.replace(/^\/+|\/+$/g, "").split("/")[0];
+  if (!seg) return null;
+  try {
+    const decoded = decodeURIComponent(seg);
+    return slugs.includes(decoded) ? decoded : null;
+  } catch {
+    return null;
+  }
+}
+
+function buildSlugUrl(targetSlug: string, keepExtraParams = false): string {
+  const base = `/${encodeURIComponent(targetSlug)}`;
+  if (typeof window === "undefined") return base;
+  const sp = new URLSearchParams(window.location.search);
+  sp.delete("slug");
+  if (!keepExtraParams) {
+    sp.delete("scene");
+    sp.delete("t");
+    sp.delete("format");
+  }
+  const qs = sp.toString();
+  return qs ? `${base}?${qs}` : base;
+}
+
 function readInitialQuery() {
   if (typeof window === "undefined") {
     return { slug: null, format: null, scene: null, t: null, guides: false, noCaption: false, muted: false };
   }
   const sp = new URLSearchParams(window.location.search);
+  const pathSlug = readSlugFromPath(window.location.pathname);
+  const querySlug = sp.get("slug");
   const tRaw = sp.get("t");
   const tVal = tRaw !== null && !Number.isNaN(Number(tRaw)) ? Number(tRaw) : null;
   return {
-    slug: sp.get("slug"),
+    slug: pathSlug ?? (querySlug && slugs.includes(querySlug) ? querySlug : null),
     format: sp.get("format"),
     scene: sp.get("scene"),
     t: tVal,
@@ -121,8 +148,24 @@ export default function App() {
   const [narrow, setNarrow] = useState(
     () => typeof window !== "undefined" && window.matchMedia("(max-width: 980px)").matches,
   );
+  const [playerNonce, setPlayerNonce] = useState(0);
   const appliedQueryRef = useRef(false);
+  const resumeFrameRef = useRef<number | null>(null);
+  const autoPlayAfterRemountRef = useRef(false);
+  const stallRetriesRef = useRef(0);
+  const stageRef = useRef<HTMLDivElement>(null);
   const player = useRef<PlayerRef>(null);
+
+  const selectSlug = (nextSlug: string | undefined) => {
+    if (!nextSlug || !slugs.includes(nextSlug)) return;
+    setSlug(nextSlug);
+    if (typeof window !== "undefined") {
+      const nextUrl = buildSlugUrl(nextSlug, false);
+      if (window.location.pathname + window.location.search !== nextUrl) {
+        window.history.pushState({ slug: nextSlug }, "", nextUrl);
+      }
+    }
+  };
 
   const options = useMemo(() => tracks.filter((t) => t.slug === slug), [slug]);
   const track = useMemo(
@@ -227,6 +270,26 @@ export default function App() {
     };
   }, []);
 
+  // Sync browser URL path to /<slug> on initial load, update document.title, and handle Back/Forward navigation.
+  useEffect(() => {
+    if (!slug || typeof window === "undefined") return;
+    document.title = `${slug} · AkuKatiga Studio`;
+    const currentPathSlug = readSlugFromPath(window.location.pathname);
+    if (currentPathSlug !== slug) {
+      window.history.replaceState({ slug }, "", buildSlugUrl(slug, true));
+    }
+  }, [slug]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const onPopState = () => {
+      const next = readSlugFromPath(window.location.pathname) ?? slugs[0];
+      if (next) setSlug(next);
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
   const firstSlug = useRef(true);
   useEffect(() => {
     // Keep ?format= on the first load; only a real video switch resets the format.
@@ -234,6 +297,9 @@ export default function App() {
       firstSlug.current = false;
       return;
     }
+    resumeFrameRef.current = null;
+    autoPlayAfterRemountRef.current = false;
+    stallRetriesRef.current = 0;
     setFormat(null);
     setActive(0);
     setFrame(0);
@@ -250,7 +316,21 @@ export default function App() {
     const ref = player.current;
     if (!ref || !track) return;
 
-    if (!appliedQueryRef.current && initialFrame > 0) {
+    const resumeTo = resumeFrameRef.current;
+    if (resumeTo !== null) {
+      resumeFrameRef.current = null;
+      const clamped = Math.max(0, Math.min(timeline.frames - 1, resumeTo));
+      ref.seekTo(clamped);
+      setFrame(clamped);
+      const idx = timeline.scenes.findIndex((s) => clamped >= s.from && clamped < s.to);
+      if (idx >= 0) setActive(idx);
+      if (autoPlayAfterRemountRef.current) {
+        autoPlayAfterRemountRef.current = false;
+        window.requestAnimationFrame(() => {
+          player.current?.play();
+        });
+      }
+    } else if (!appliedQueryRef.current && initialFrame > 0) {
       appliedQueryRef.current = true;
       ref.seekTo(initialFrame);
       setFrame(initialFrame);
@@ -279,7 +359,7 @@ export default function App() {
       ref.removeEventListener("pause", onPause as never);
       ref.removeEventListener("ended", onPause as never);
     };
-  }, [timeline, track, initialFrame, fontsLoaded]);
+  }, [timeline, track, initialFrame, fontsLoaded, playerNonce]);
 
   const seekTo = (nextFrame: number) => {
     const clamped = Math.max(0, Math.min(timeline.frames - 1, Math.round(nextFrame)));
@@ -295,11 +375,31 @@ export default function App() {
     seekTo(scene.from);
   };
 
+  const latestFrameRef = useRef(frame);
+  latestFrameRef.current = frame;
+
+  const remountPlayer = (autoPlay: boolean) => {
+    resumeFrameRef.current = latestFrameRef.current;
+    autoPlayAfterRemountRef.current = autoPlay;
+    setPlayerNonce((n) => n + 1);
+  };
+
   const togglePlay = (e?: React.SyntheticEvent | Event) => {
     const ref = player.current;
     if (!ref) return;
     const nativeEvt = e && "nativeEvent" in e ? e.nativeEvent : e;
-    ref.toggle(nativeEvt as never);
+    if (ref.isPlaying()) {
+      ref.pause();
+      return;
+    }
+    stallRetriesRef.current = 0;
+    const lastFrame = Math.max(0, timeline.frames - 1);
+    if (latestFrameRef.current >= lastFrame) {
+      ref.seekTo(0);
+      setFrame(0);
+      setActive(0);
+    }
+    ref.play(nativeEvt as never);
   };
 
   const toggleMute = () => {
@@ -311,21 +411,71 @@ export default function App() {
     }
   };
 
-  // Watchdog: if playback is active (`Jeda`) while unmuted yet frames do not advance
-  // within 550ms (e.g. iframe AudioContext.getOutputTimestamp blocked), auto-mute so video plays smoothly.
-  const latestFrameRef = useRef(frame);
-  latestFrameRef.current = frame;
+  // Self-healing playback watchdog: recovers from wedged @remotion/player RAF / AudioContext / HMR
+  // stalls (whether muted or unmuted) without requiring the user to open a new browser tab.
   useEffect(() => {
-    if (!playing || muted) return;
-    const startFrame = latestFrameRef.current;
-    const timer = window.setTimeout(() => {
-      if (latestFrameRef.current === startFrame && player.current?.isPlaying()) {
-        player.current.mute();
-        setMuted(true);
+    if (!playing) return;
+    const lastFrame = Math.max(0, timeline.frames - 1);
+    let lastCheckedFrame = latestFrameRef.current;
+    let stallTicks = 0;
+
+    const interval = window.setInterval(() => {
+      if (document.visibilityState !== "visible") return;
+      const ref = player.current;
+      if (!ref || !ref.isPlaying()) return;
+      const cur = latestFrameRef.current;
+      if (cur >= lastFrame) return;
+
+      if (cur !== lastCheckedFrame) {
+        lastCheckedFrame = cur;
+        stallTicks = 0;
+        return;
       }
-    }, 550);
-    return () => window.clearTimeout(timer);
-  }, [playing, muted]);
+
+      stallTicks += 1;
+      if (stallTicks === 1) {
+        // Stage 1: nudge stalled media/RAF clock in-place without losing user audio.
+        ref.pause();
+        ref.seekTo(cur);
+        ref.play();
+      } else if (stallTicks === 2 && stallRetriesRef.current < 2) {
+        // Stage 2: clean <Player> remount at exact frame (breaks wedged WebGL / audio / HMR state).
+        stallRetriesRef.current += 1;
+        if (!muted && stallRetriesRef.current >= 2) {
+          setMuted(true);
+        }
+        remountPlayer(true);
+      }
+    }, 650);
+
+    return () => window.clearInterval(interval);
+  }, [playing, muted, timeline.frames, playerNonce]);
+
+  // Recover automatically if Chromium drops the WebGL2 context after tab switching or HMR.
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const onContextLost = (ev: Event) => {
+      ev.preventDefault();
+      const wasPlaying = Boolean(player.current?.isPlaying());
+      window.setTimeout(() => {
+        remountPlayer(wasPlaying);
+      }, 150);
+    };
+    el.addEventListener("webglcontextlost", onContextLost, true);
+    return () => el.removeEventListener("webglcontextlost", onContextLost, true);
+  }, [fontsLoaded, track?.slug, track?.format]);
+
+  // Keep UI play/pause state in sync after background tab throttling.
+  useEffect(() => {
+    const onVisibility = () => {
+      if (document.visibilityState === "visible" && player.current) {
+        setPlaying(Boolean(player.current.isPlaying()));
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
 
   const keyHandlerRef = useRef<(e: KeyboardEvent) => void>(() => {});
   keyHandlerRef.current = (e: KeyboardEvent) => {
@@ -430,7 +580,7 @@ export default function App() {
                   variant="ghost"
                   width="100%"
                   value={slug}
-                  onChange={setSlug}
+                  onChange={selectSlug}
                   options={slugs.map((name) => ({
                     value: name,
                     label: name,
@@ -460,7 +610,7 @@ export default function App() {
                       key={name}
                       label={name}
                       isSelected={name === slug}
-                      onClick={() => setSlug(name)}
+                      onClick={() => selectSlug(name)}
                       endContent={slug3D ? <FormatTag is3D /> : undefined}
                     />
                   );
@@ -518,7 +668,7 @@ export default function App() {
             </HStack>
           </header>
 
-          <div className="stage">
+          <div className="stage" ref={stageRef}>
             {is3D && !webglOk ? (
               <div className="stage-error">
                 <EmptyState
@@ -528,9 +678,9 @@ export default function App() {
               </div>
             ) : (
               <div className={`stage-frame ${film ? "is-film" : "is-reel"}`} data-testid="reel-stage">
-                <PlayerBoundary resetKey={`${key}:${frame}`}>
+                <PlayerBoundary resetKey={`${key}:${playerNonce}:${frame}`}>
                   <Player
-                    key={key}
+                    key={`${key}:${playerNonce}`}
                     ref={player}
                     component={Reel}
                     inputProps={inputProps}

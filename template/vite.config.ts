@@ -120,7 +120,7 @@ function reelAssets(): Plugin {
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const clean = String(req.url || "").split("?")[0];
-        if (clean === "/" || clean === "/index.html") {
+        if (clean === "/" || clean === "/index.html" || /^\/[a-z0-9-]+\/?$/.test(clean)) {
           res.setHeader("Cache-Control", "no-store, must-revalidate");
         }
         if (clean.endsWith(".css")) {

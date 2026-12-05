@@ -39,7 +39,13 @@ export const Reel: React.FC<ReelProps> = ({ slug, data, config, audio, guides, n
     };
     const timer = window.setTimeout(done, 1500);
     fontsReady.then(done).catch(done);
-    return () => window.clearTimeout(timer);
+    return () => {
+      window.clearTimeout(timer);
+      if (!settled) {
+        settled = true;
+        continueRender(handle);
+      }
+    };
   }, [handle]);
   const theme = useMemo(() => withOverrides(base, config.theme), [config.theme]);
   const tl = useMemo(() => buildTimeline(data, theme), [data, theme]);

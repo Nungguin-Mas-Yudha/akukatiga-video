@@ -17,6 +17,7 @@ export type View = { position: V3; target?: V3; fov?: number };
 
 const Rig: React.FC<{ view: View }> = ({ view }) => {
   const camera = useThree((s) => s.camera);
+  const invalidate = useThree((s) => s.invalidate);
   useLayoutEffect(() => {
     // runs on every render (every frame), before @remotion/three advances the scene
     camera.position.set(...view.position);
@@ -25,7 +26,12 @@ const Rig: React.FC<{ view: View }> = ({ view }) => {
       camera.updateProjectionMatrix();
     }
     camera.lookAt(...(view.target ?? [0, 0, 0]));
+    invalidate();
   });
+  React.useEffect(() => {
+    const t = window.setTimeout(() => invalidate(), 150);
+    return () => window.clearTimeout(t);
+  }, [invalidate]);
   return null;
 };
 
@@ -46,7 +52,14 @@ type Props = {
 
 export const Stage3D: React.FC<Props> = ({ view = { position: [0, 0.6, 7], target: [0, 0, 0], fov: 32 }, shadow = {}, light = 1, hdri, top = 520, height = 930, children }) => (
   <div style={{ position: "absolute", left: 0, top, width: 1080, height }}>
-    <ThreeCanvas width={1080} height={height} camera={{ position: view.position, fov: view.fov ?? 32, near: 0.1, far: 100 }} gl={{ antialias: true, alpha: true, preserveDrawingBuffer: true }}>
+    <ThreeCanvas
+      width={1080}
+      height={height}
+      dpr={1}
+      frameloop="demand"
+      camera={{ position: view.position, fov: view.fov ?? 32, near: 0.1, far: 100 }}
+      gl={{ antialias: true, alpha: true, preserveDrawingBuffer: true }}
+    >
       <Rig view={view} />
       {/* key ~4000 K from upper left 45 degrees, rim cool and thin from back right, fill low and warm */}
       <directionalLight position={[-4, 5, 4]} intensity={2.6 * light} color="#FFD6A8" />
@@ -62,7 +75,7 @@ export const Stage3D: React.FC<Props> = ({ view = { position: [0, 0.6, 7], targe
           <Lightformer form="rect" intensity={0.5} color="#FFC9A0" position={[0, -3, 4]} scale={[8, 2, 1]} target={[0, 0, 0]} />
         </Environment>
       )}
-      {shadow && <ContactShadows position={[0, shadow.y ?? -1.2, 0]} opacity={shadow.opacity ?? 0.6} blur={shadow.blur ?? 2.6} scale={shadow.scale ?? 12} far={4} resolution={512} color="#140A04" />}
+      {shadow && <ContactShadows position={[0, shadow.y ?? -1.2, 0]} opacity={shadow.opacity ?? 0.6} blur={shadow.blur ?? 2.6} scale={shadow.scale ?? 12} far={4} resolution={256} frames={1} color="#140A04" />}
       {children}
     </ThreeCanvas>
   </div>

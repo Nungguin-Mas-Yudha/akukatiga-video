@@ -36,7 +36,7 @@ written to be heard.
   problem.", "And that's where it gets strange.") is welcome; written order and stacked clauses are not.
 - One analogy per concept, kept for the whole film (a battery's ions as cars in a parking garage, say, every time).
 - Fair to everyone in the story: a shared discovery is told as shared.
-- No em dashes anywhere (script, captions, description). No hashtags.
+- No em dashes anywhere (script, captions, description). Spoken scripts and on-screen `caption.txt` have no hashtags; post descriptions (`description.md`) follow AkuKatiga channel style with hashtags at the bottom.
 - Restraint on sensitive material: no gore, no mockery of the dead, no politics.
 
 ## caption.txt (stage 3)

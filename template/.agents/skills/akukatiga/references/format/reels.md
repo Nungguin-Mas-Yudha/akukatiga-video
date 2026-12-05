@@ -88,7 +88,8 @@ Folder project: `/root/projects/akukatiga/videos/`
 ## Aturan brand (prioritas di atas template)
 - Suara: Ongky Himawan (ElevenLabs, Bahasa Indonesia).
 - Audio: narasi SAJA. Tanpa musik background, tanpa SFX, tanpa ambience.
-- Caption: maksimal 2 baris, tanpa em-dash.
+- Caption layar (`plans/caption.txt`): maksimal 2 baris per blok, kata yang diucapkan saja, tanpa em-dash.
+- Caption unggah (`plans/post-caption.txt` / `caption.txt` di `workspace/output/`): gaya channel AkuKatiga (hook pembuka + emoji, paragraf singkat santai + emoji fungsional, poin tips keselamatan, baris `📚 Sumber: ...`, hashtag `#AkuKatiga #K3 ...` di bawah, tanpa em-dash). Detail: `../06-deliver/SKILL.md`.
 - Karakter: tangan bulat APAR.
 - Topik: edukasi K3 dan keselamatan.
 

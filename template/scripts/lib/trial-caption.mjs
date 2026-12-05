@@ -5,13 +5,12 @@ export const captionWords=text=>String(text??'').normalize('NFKC').toLowerCase()
 export function captionProblems(variants,source='') {
  if(!Array.isArray(variants)||!variants.length)return ['No variation captions were supplied.'];
  const issues=[],seen=new Map(),original=String(source).trim();
- // A version carries no hashtags, so it is held to the length of the source without its own.
+ // Hashtags are allowed at the bottom of upload captions; compare body length without hashtags.
  const body=original.replace(/#[\p{L}\p{N}_]+/gu,'').replace(/[ \t]+/g,' ').trim();
  for(const v of variants){
   const text=typeof v.caption==='string'?v.caption.trim():'',words=captionWords(text);
   if(!words){issues.push(`${v.id}: write a caption for this variation.`);continue;}
   if(/[\u2013\u2014]/.test(text))issues.push(`${v.id}: remove em and en dashes.`);
-  if(/#[\p{L}\p{N}_]+/u.test(text))issues.push(`${v.id}: remove hashtags.`);
   if(original&&words===captionWords(original))issues.push(`${v.id}: lightly rephrase the source caption; changing punctuation or case is not a rewrite.`);
   if(original&&Math.abs(text.length-body.length)>Math.max(50,body.length*.2))issues.push(`${v.id}: keep the caption close to the source length and retain its useful details.`);
   if(seen.has(words))issues.push(`${v.id}: give this variation its own wording; its caption repeats ${seen.get(words)}.`);

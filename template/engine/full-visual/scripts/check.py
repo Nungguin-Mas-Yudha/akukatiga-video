@@ -330,13 +330,24 @@ def stage_checks(base, n):
         reels = any((base / n).is_dir() for n in ("compositions", "composition"))
         if reels:
             if not cap.exists() or not cap.read_text().strip():
-                say("FAIL", "no plans/caption.txt: the upload needs its caption")
+                say("FAIL", "no plans/caption.txt: the on-screen script/caption is missing")
             else:
                 text = cap.read_text().strip()
                 lines = [l for l in text.splitlines() if l.strip() and not l.lstrip().startswith(("#", "=="))]
                 say("ok", f"caption.txt: {len(lines)} caption line" + ("s" if len(lines) != 1 else ""))
                 if "—" in text or "–" in text:
                     say("WARN", "caption.txt has an em or en dash: banned on this channel")
+            post_cap = plans / "post-caption.txt"
+            if not post_cap.exists() or not post_cap.read_text().strip():
+                say("WARN", "no plans/post-caption.txt: write the upload caption in AkuKatiga style (hook + emoji, tips, Sumber, hashtags; node scripts/post-caption.mjs <slug> --init)")
+            else:
+                ptext = post_cap.read_text().strip()
+                if "—" in ptext or "–" in ptext:
+                    say("FAIL", "post-caption.txt has an em or en dash: banned on this channel")
+                elif not re.search(r"#[\w]+", ptext):
+                    say("WARN", "post-caption.txt has no hashtags: AkuKatiga upload captions end with #AkuKatiga #K3 + topic tags")
+                else:
+                    say("ok", f"post-caption.txt: {len(ptext.splitlines())} lines")
         say("WARN", "loudness is normalized by render.mjs to -14 LUFS / -1.5 dBTP: confirm on the final file with ffmpeg ebur128")
 
     else:

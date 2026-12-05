@@ -52,6 +52,8 @@ node render.mjs <slug> --guides --stills 9        # bands and Instagram's zones 
 node render.mjs <slug> [--from s --to s] [--out path]
 node ../../scripts/py.mjs scripts/check.py render <slug> <mp4>
 node ../../scripts/py.mjs scripts/check.py compare <slug> <mp4> --ref <ref.mp4>
+node scripts/post-caption.mjs <slug> --init        # scaffold plans/post-caption.txt (AkuKatiga upload style)
+node scripts/post-caption.mjs <slug> --check       # validate post-caption.txt (hook, source, hashtags, no em-dash)
 node ../../scripts/py.mjs scripts/check.py calibrate <ref.mp4>
 node ../../node_modules/typescript/bin/tsc --noEmit -p .
 ```

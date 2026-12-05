@@ -45,8 +45,7 @@ failure. Fix the cause and run it again; never lower a threshold to pass.
 - **Thumbnails** (`films/<film>/thumbs/`): 3 concepts at 1280x720 built from the thumbnail recipe
   (`thumbnails.md`, studied from every Veritasium thumbnail), never in the brand kit's style; no medals
   or "Nobel"; readable at 168 px wide.
-- **Description** (`description.md`): two or three sentences on the story, the chapter list from `chapters.txt`, the
-  sources, and every credit a licence asks for. No hashtags, no em dashes.
+- **Description** (`description.md`): follows the AkuKatiga channel style: a punchy hook line with emoji, short conversational Indonesian summary paragraphs with functional emojis, concise safety/key-takeaway bullets, the chapter list from `chapters.txt`, `📚 Sumber: ...` plus every credit a licence asks for, and relevant hashtags at the bottom (`#AkuKatiga #K3 ...`). No em dashes.
 - **Subtitles**: upload `<film>.en.srt` as English captions.
 - **Shorts**: three 30-45 s stretches marked by timecode in `description.md` (each with its own hook line). They are
   rebuilt vertically with the reel format (`/full-visual`), not cropped from the 16:9 file.

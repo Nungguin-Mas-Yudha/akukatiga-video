@@ -36,6 +36,8 @@ Thumbs.db
 videos/*/scratch/stills/
 videos/*/scratch/cover/
 videos/*/scratch/render_log.txt
+# Raw take ElevenLabs bisa dibuat ulang; cukup MP3 preview yang dipakai Remotion
+videos/*/scratch/*.wav
 
 # Video hasil render tidak di-commit dulu (file tetap ada di disk)
 videos/*/out/

@@ -36,7 +36,7 @@ video's project folder. Follow this page whenever a prompt names a project in `w
 - Then run the stages of the `full-visual` skill: voice (see The voice below), caption, plan, scenes, checks, render.
 - Deliver to `workspace/output/<the same folder name>/`:
   - `<slug>.mp4`, the final render;
-  - `caption.txt`, the post caption;
+  - `caption.txt`, the post caption in AkuKatiga channel style (`../06-deliver/SKILL.md`: hook + emoji, conversational body, tips, `📚 Sumber: ...`, hashtags at bottom, no em-dash);
   - `cover.jpg`, one frame from the video.
 - The app marks the video done when that mp4 exists. Write it last, after both checks pass.
 - Print the full paths of the three files.

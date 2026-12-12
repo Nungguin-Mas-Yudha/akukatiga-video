@@ -1,2 +1,7 @@
 node_modules/
 *.tgz
+
+# Video hasil render: simpan di GitHub Releases, bukan di git
+videos/*/out/
+videos/*/scratch/
+*.mp4

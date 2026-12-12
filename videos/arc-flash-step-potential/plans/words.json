@@ -1,0 +1,2329 @@
+{
+ "duration": 87.18,
+ "silences": [
+  [
+   4.03,
+   4.38
+  ],
+  [
+   5.25,
+   5.64
+  ],
+  [
+   6.52,
+   6.73
+  ],
+  [
+   9.03,
+   9.15
+  ],
+  [
+   11.73,
+   12.16
+  ],
+  [
+   14.13,
+   14.37
+  ],
+  [
+   15.98,
+   16.52
+  ],
+  [
+   18.87,
+   19.25
+  ],
+  [
+   23.84,
+   24.21
+  ],
+  [
+   24.8,
+   25.16
+  ],
+  [
+   28.32,
+   28.86
+  ],
+  [
+   31.59,
+   32.14
+  ],
+  [
+   33.6,
+   33.96
+  ],
+  [
+   36.77,
+   37.21
+  ],
+  [
+   40.55,
+   41.07
+  ],
+  [
+   43.22,
+   43.44
+  ],
+  [
+   45.74,
+   46.2
+  ],
+  [
+   47.74,
+   47.96
+  ],
+  [
+   50.62,
+   51.03
+  ],
+  [
+   53.31,
+   53.43
+  ],
+  [
+   54.89,
+   55.33
+  ],
+  [
+   56.85,
+   57.08
+  ],
+  [
+   59.4,
+   59.71
+  ],
+  [
+   62.92,
+   63.35
+  ],
+  [
+   66.33,
+   66.61
+  ],
+  [
+   68.56,
+   68.82
+  ],
+  [
+   69.88,
+   70.19
+  ],
+  [
+   71.1,
+   71.3
+  ],
+  [
+   74.9,
+   75.29
+  ],
+  [
+   76.64,
+   76.81
+  ],
+  [
+   77.69,
+   77.96
+  ],
+  [
+   78.49,
+   78.62
+  ],
+  [
+   80.17,
+   80.74
+  ],
+  [
+   83.15,
+   83.44
+  ],
+  [
+   86.29,
+   87.17
+  ]
+ ],
+ "scenes": [
+  {
+   "id": "hook",
+   "ground": "dark",
+   "firstWord": 0
+  },
+  {
+   "id": "arcflash",
+   "ground": "dark",
+   "firstWord": 33,
+   "in": "flash"
+  },
+  {
+   "id": "matahari",
+   "ground": "dark",
+   "firstWord": 62,
+   "in": "zoom",
+   "inAt": [
+    540.0,
+    980.0
+   ]
+  },
+  {
+   "id": "step",
+   "ground": "dark",
+   "firstWord": 95
+  },
+  {
+   "id": "keluar",
+   "ground": "dark",
+   "firstWord": 127,
+   "in": "zoom",
+   "inAt": [
+    540.0,
+    980.0
+   ]
+  },
+  {
+   "id": "kendali",
+   "ground": "dark",
+   "firstWord": 158,
+   "in": "fade"
+  },
+  {
+   "id": "closing",
+   "ground": "dark",
+   "firstWord": 187,
+   "in": "fade"
+  }
+ ],
+ "blocks": [
+  {
+   "words": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "slot": "top",
+   "scene": 0,
+   "br": 2
+  },
+  {
+   "words": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "slot": "top",
+   "scene": 0,
+   "br": 6
+  },
+  {
+   "words": [
+    8,
+    9,
+    10,
+    11
+   ],
+   "slot": "top",
+   "scene": 0,
+   "br": 10
+  },
+  {
+   "words": [
+    12,
+    13,
+    14
+   ],
+   "slot": "top",
+   "scene": 0,
+   "br": 14
+  },
+  {
+   "words": [
+    15,
+    16,
+    17,
+    18
+   ],
+   "slot": "top",
+   "scene": 0,
+   "br": 17
+  },
+  {
+   "words": [
+    19,
+    20,
+    21,
+    22
+   ],
+   "slot": "top",
+   "scene": 0,
+   "br": 21
+  },
+  {
+   "words": [
+    23,
+    24,
+    25,
+    26
+   ],
+   "slot": "top",
+   "scene": 0,
+   "br": 25
+  },
+  {
+   "words": [
+    27,
+    28,
+    29,
+    30
+   ],
+   "slot": "top",
+   "scene": 0,
+   "br": 29
+  },
+  {
+   "words": [
+    31,
+    32
+   ],
+   "slot": "top",
+   "scene": 0,
+   "br": 32
+  },
+  {
+   "words": [
+    33,
+    34,
+    35,
+    36
+   ],
+   "slot": "top",
+   "scene": 1,
+   "br": 35
+  },
+  {
+   "words": [
+    37,
+    38,
+    39,
+    40
+   ],
+   "slot": "top",
+   "scene": 1,
+   "br": 39
+  },
+  {
+   "words": [
+    41,
+    42,
+    43,
+    44
+   ],
+   "slot": "top",
+   "scene": 1,
+   "br": 43
+  },
+  {
+   "words": [
+    45,
+    46,
+    47,
+    48
+   ],
+   "slot": "top",
+   "scene": 1,
+   "br": 47
+  },
+  {
+   "words": [
+    49,
+    50,
+    51
+   ],
+   "slot": "top",
+   "scene": 1,
+   "br": 51
+  },
+  {
+   "words": [
+    52,
+    53,
+    54,
+    55
+   ],
+   "slot": "top",
+   "scene": 1,
+   "br": 54
+  },
+  {
+   "words": [
+    56,
+    57,
+    58
+   ],
+   "slot": "top",
+   "scene": 1,
+   "br": 57
+  },
+  {
+   "words": [
+    59,
+    60,
+    61
+   ],
+   "slot": "top",
+   "scene": 1,
+   "br": 61
+  },
+  {
+   "words": [
+    62,
+    63,
+    64
+   ],
+   "slot": "top",
+   "scene": 2,
+   "br": 64
+  },
+  {
+   "words": [
+    65,
+    66,
+    67,
+    68
+   ],
+   "slot": "top",
+   "scene": 2,
+   "br": 67
+  },
+  {
+   "words": [
+    69,
+    70,
+    71,
+    72
+   ],
+   "slot": "top",
+   "scene": 2,
+   "br": 71
+  },
+  {
+   "words": [
+    73,
+    74,
+    75,
+    76
+   ],
+   "slot": "top",
+   "scene": 2,
+   "br": 75
+  },
+  {
+   "words": [
+    77,
+    78,
+    79,
+    80
+   ],
+   "slot": "top",
+   "scene": 2,
+   "br": 79
+  },
+  {
+   "words": [
+    81,
+    82,
+    83
+   ],
+   "slot": "top",
+   "scene": 2,
+   "br": 82
+  },
+  {
+   "words": [
+    84,
+    85,
+    86
+   ],
+   "slot": "top",
+   "scene": 2,
+   "br": 85
+  },
+  {
+   "words": [
+    87,
+    88,
+    89,
+    90
+   ],
+   "slot": "top",
+   "scene": 2,
+   "br": 89
+  },
+  {
+   "words": [
+    91,
+    92,
+    93,
+    94
+   ],
+   "slot": "top",
+   "scene": 2,
+   "br": 93
+  },
+  {
+   "words": [
+    95,
+    96,
+    97,
+    98
+   ],
+   "slot": "top",
+   "scene": 3,
+   "br": 97
+  },
+  {
+   "words": [
+    99,
+    100,
+    101
+   ],
+   "slot": "top",
+   "scene": 3,
+   "br": 101
+  },
+  {
+   "words": [
+    102,
+    103,
+    104,
+    105
+   ],
+   "slot": "top",
+   "scene": 3,
+   "br": 104
+  },
+  {
+   "words": [
+    106,
+    107,
+    108,
+    109
+   ],
+   "slot": "top",
+   "scene": 3,
+   "br": 108
+  },
+  {
+   "words": [
+    110,
+    111,
+    112
+   ],
+   "slot": "top",
+   "scene": 3,
+   "br": 112
+  },
+  {
+   "words": [
+    113,
+    114,
+    115,
+    116
+   ],
+   "slot": "top",
+   "scene": 3,
+   "br": 115
+  },
+  {
+   "words": [
+    117,
+    118,
+    119,
+    120
+   ],
+   "slot": "top",
+   "scene": 3,
+   "br": 119
+  },
+  {
+   "words": [
+    121,
+    122,
+    123,
+    124
+   ],
+   "slot": "top",
+   "scene": 3,
+   "br": 123
+  },
+  {
+   "words": [
+    125,
+    126
+   ],
+   "slot": "top",
+   "scene": 3,
+   "br": 126
+  },
+  {
+   "words": [
+    127,
+    128,
+    129,
+    130
+   ],
+   "slot": "top",
+   "scene": 4,
+   "br": 129
+  },
+  {
+   "words": [
+    131,
+    132,
+    133,
+    134
+   ],
+   "slot": "top",
+   "scene": 4,
+   "br": 133
+  },
+  {
+   "words": [
+    135,
+    136,
+    137
+   ],
+   "slot": "top",
+   "scene": 4,
+   "br": 137
+  },
+  {
+   "words": [
+    138,
+    139,
+    140,
+    141
+   ],
+   "slot": "top",
+   "scene": 4,
+   "br": 140
+  },
+  {
+   "words": [
+    142,
+    143,
+    144,
+    145
+   ],
+   "slot": "top",
+   "scene": 4,
+   "br": 144
+  },
+  {
+   "words": [
+    146,
+    147,
+    148,
+    149
+   ],
+   "slot": "top",
+   "scene": 4,
+   "br": 148
+  },
+  {
+   "words": [
+    150,
+    151,
+    152,
+    153
+   ],
+   "slot": "top",
+   "scene": 4,
+   "br": 152
+  },
+  {
+   "words": [
+    154,
+    155,
+    156
+   ],
+   "slot": "top",
+   "scene": 4,
+   "br": 156
+  },
+  {
+   "words": [
+    157
+   ],
+   "slot": "top",
+   "scene": 4
+  },
+  {
+   "words": [
+    158,
+    159,
+    160,
+    161
+   ],
+   "slot": "top",
+   "scene": 5,
+   "br": 161
+  },
+  {
+   "words": [
+    162,
+    163,
+    164,
+    165
+   ],
+   "slot": "top",
+   "scene": 5,
+   "br": 164
+  },
+  {
+   "words": [
+    166,
+    167,
+    168,
+    169
+   ],
+   "slot": "top",
+   "scene": 5,
+   "br": 168
+  },
+  {
+   "words": [
+    170,
+    171,
+    172,
+    173
+   ],
+   "slot": "top",
+   "scene": 5,
+   "br": 172
+  },
+  {
+   "words": [
+    174,
+    175,
+    176,
+    177
+   ],
+   "slot": "top",
+   "scene": 5,
+   "br": 176
+  },
+  {
+   "words": [
+    178,
+    179,
+    180,
+    181
+   ],
+   "slot": "top",
+   "scene": 5,
+   "br": 180
+  },
+  {
+   "words": [
+    182,
+    183,
+    184
+   ],
+   "slot": "top",
+   "scene": 5,
+   "br": 183
+  },
+  {
+   "words": [
+    185,
+    186
+   ],
+   "slot": "top",
+   "scene": 5,
+   "br": 186
+  },
+  {
+   "words": [
+    187,
+    188,
+    189,
+    190
+   ],
+   "slot": "top",
+   "scene": 6,
+   "br": 189
+  },
+  {
+   "words": [
+    191,
+    192,
+    193,
+    194
+   ],
+   "slot": "top",
+   "scene": 6,
+   "br": 193
+  },
+  {
+   "words": [
+    195,
+    196,
+    197
+   ],
+   "slot": "top",
+   "scene": 6,
+   "br": 197
+  },
+  {
+   "words": [
+    198,
+    199,
+    200,
+    201
+   ],
+   "slot": "top",
+   "scene": 6,
+   "br": 200
+  },
+  {
+   "words": [
+    202,
+    203,
+    204,
+    205
+   ],
+   "slot": "top",
+   "scene": 6,
+   "br": 204
+  },
+  {
+   "words": [
+    206,
+    207,
+    208
+   ],
+   "slot": "top",
+   "scene": 6,
+   "br": 208
+  },
+  {
+   "words": [
+    209,
+    210,
+    211
+   ],
+   "slot": "top",
+   "scene": 6,
+   "br": 210
+  },
+  {
+   "words": [
+    212,
+    213
+   ],
+   "slot": "top",
+   "scene": 6
+  }
+ ],
+ "words": [
+  {
+   "w": "Banyak",
+   "key": false,
+   "emoji": null,
+   "t": 0.08,
+   "e": 0.34
+  },
+  {
+   "w": "orang",
+   "key": false,
+   "emoji": null,
+   "t": 0.4,
+   "e": 0.6
+  },
+  {
+   "w": "mengira",
+   "key": false,
+   "emoji": null,
+   "t": 0.64,
+   "e": 1.12
+  },
+  {
+   "w": "kita",
+   "key": false,
+   "emoji": null,
+   "t": 1.18,
+   "e": 1.36
+  },
+  {
+   "w": "baru",
+   "key": false,
+   "emoji": null,
+   "t": 1.4,
+   "e": 1.56
+  },
+  {
+   "w": "bisa",
+   "key": false,
+   "emoji": null,
+   "t": 1.6,
+   "e": 1.78
+  },
+  {
+   "w": "kesetrum",
+   "key": true,
+   "emoji": null,
+   "t": 1.82,
+   "e": 2.26
+  },
+  {
+   "w": "kalau",
+   "key": false,
+   "emoji": null,
+   "t": 2.3,
+   "e": 2.5
+  },
+  {
+   "w": "tangan",
+   "key": false,
+   "emoji": null,
+   "t": 2.52,
+   "e": 2.74
+  },
+  {
+   "w": "kita",
+   "key": false,
+   "emoji": null,
+   "t": 2.8,
+   "e": 3.04
+  },
+  {
+   "w": "menyentuh",
+   "key": false,
+   "emoji": null,
+   "t": 3.1,
+   "e": 3.42
+  },
+  {
+   "w": "kabel",
+   "key": false,
+   "emoji": null,
+   "t": 3.46,
+   "e": 3.66
+  },
+  {
+   "w": "listrik.",
+   "key": true,
+   "emoji": null,
+   "t": 3.7,
+   "e": 4.14
+  },
+  {
+   "w": "Salah",
+   "key": false,
+   "emoji": null,
+   "t": 4.46,
+   "e": 4.7
+  },
+  {
+   "w": "besar!",
+   "key": false,
+   "emoji": null,
+   "t": 4.74,
+   "e": 5.2
+  },
+  {
+   "w": "Di",
+   "key": false,
+   "emoji": null,
+   "t": 5.64,
+   "e": 5.7
+  },
+  {
+   "w": "tegangan",
+   "key": false,
+   "emoji": null,
+   "t": 5.74,
+   "e": 6.08
+  },
+  {
+   "w": "tinggi,",
+   "key": true,
+   "emoji": null,
+   "t": 6.14,
+   "e": 6.48
+  },
+  {
+   "w": "berdiri",
+   "key": false,
+   "emoji": null,
+   "t": 6.74,
+   "e": 7.08
+  },
+  {
+   "w": "satu",
+   "key": false,
+   "emoji": null,
+   "t": 7.12,
+   "e": 7.3
+  },
+  {
+   "w": "meter",
+   "key": false,
+   "emoji": null,
+   "t": 7.36,
+   "e": 7.6
+  },
+  {
+   "w": "dari",
+   "key": false,
+   "emoji": null,
+   "t": 7.62,
+   "e": 7.78
+  },
+  {
+   "w": "kabel",
+   "key": false,
+   "emoji": null,
+   "t": 7.82,
+   "e": 8.02
+  },
+  {
+   "w": "putus",
+   "key": true,
+   "emoji": null,
+   "t": 8.1,
+   "e": 8.32
+  },
+  {
+   "w": "saja",
+   "key": false,
+   "emoji": null,
+   "t": 8.38,
+   "e": 8.76
+  },
+  {
+   "w": "sudah",
+   "key": false,
+   "emoji": null,
+   "t": 8.82,
+   "e": 9.1
+  },
+  {
+   "w": "cukup",
+   "key": false,
+   "emoji": null,
+   "t": 9.16,
+   "e": 9.46
+  },
+  {
+   "w": "bikin",
+   "key": false,
+   "emoji": null,
+   "t": 9.5,
+   "e": 9.68
+  },
+  {
+   "w": "nyawa",
+   "key": false,
+   "emoji": null,
+   "t": 9.7,
+   "e": 9.9
+  },
+  {
+   "w": "melayang",
+   "key": true,
+   "emoji": null,
+   "t": 9.96,
+   "e": 10.38
+  },
+  {
+   "w": "tanpa",
+   "key": false,
+   "emoji": null,
+   "t": 10.44,
+   "e": 10.64
+  },
+  {
+   "w": "pernah",
+   "key": false,
+   "emoji": null,
+   "t": 10.74,
+   "e": 11.04
+  },
+  {
+   "w": "menyentuhnya!",
+   "key": true,
+   "emoji": null,
+   "t": 11.1,
+   "e": 11.68
+  },
+  {
+   "w": "Jebakan",
+   "key": false,
+   "emoji": null,
+   "t": 12.22,
+   "e": 12.6
+  },
+  {
+   "w": "pertama",
+   "key": false,
+   "emoji": null,
+   "t": 12.64,
+   "e": 13.06
+  },
+  {
+   "w": "adalah",
+   "key": false,
+   "emoji": null,
+   "t": 13.12,
+   "e": 13.46
+  },
+  {
+   "w": "arc",
+   "key": false,
+   "emoji": null,
+   "t": 13.52,
+   "e": 13.7
+  },
+  {
+   "w": "flash,",
+   "key": true,
+   "emoji": null,
+   "t": 13.76,
+   "e": 14.08
+  },
+  {
+   "w": "ledakan",
+   "key": false,
+   "emoji": null,
+   "t": 14.38,
+   "e": 14.82
+  },
+  {
+   "w": "busur",
+   "key": false,
+   "emoji": null,
+   "t": 14.86,
+   "e": 15.12
+  },
+  {
+   "w": "listrik",
+   "key": false,
+   "emoji": null,
+   "t": 15.16,
+   "e": 15.48
+  },
+  {
+   "w": "di",
+   "key": false,
+   "emoji": null,
+   "t": 15.52,
+   "e": 15.58
+  },
+  {
+   "w": "udara.",
+   "key": true,
+   "emoji": null,
+   "t": 15.64,
+   "e": 16.0
+  },
+  {
+   "w": "Saat",
+   "key": false,
+   "emoji": null,
+   "t": 16.56,
+   "e": 16.78
+  },
+  {
+   "w": "isolasi",
+   "key": false,
+   "emoji": null,
+   "t": 16.84,
+   "e": 17.22
+  },
+  {
+   "w": "rusak",
+   "key": true,
+   "emoji": null,
+   "t": 17.28,
+   "e": 17.62
+  },
+  {
+   "w": "atau",
+   "key": false,
+   "emoji": null,
+   "t": 17.68,
+   "e": 17.84
+  },
+  {
+   "w": "jarak",
+   "key": false,
+   "emoji": null,
+   "t": 17.94,
+   "e": 18.2
+  },
+  {
+   "w": "terlalu",
+   "key": false,
+   "emoji": null,
+   "t": 18.24,
+   "e": 18.52
+  },
+  {
+   "w": "dekat,",
+   "key": true,
+   "emoji": null,
+   "t": 18.56,
+   "e": 18.96
+  },
+  {
+   "w": "listrik",
+   "key": false,
+   "emoji": null,
+   "t": 19.26,
+   "e": 19.6
+  },
+  {
+   "w": "melompat",
+   "key": false,
+   "emoji": null,
+   "t": 19.64,
+   "e": 20.08
+  },
+  {
+   "w": "menembus",
+   "key": false,
+   "emoji": null,
+   "t": 20.12,
+   "e": 20.46
+  },
+  {
+   "w": "udara",
+   "key": true,
+   "emoji": null,
+   "t": 20.5,
+   "e": 20.8
+  },
+  {
+   "w": "dengan",
+   "key": false,
+   "emoji": null,
+   "t": 20.84,
+   "e": 21.04
+  },
+  {
+   "w": "suhu",
+   "key": false,
+   "emoji": null,
+   "t": 21.14,
+   "e": 21.36
+  },
+  {
+   "w": "mencapai",
+   "key": false,
+   "emoji": null,
+   "t": 21.42,
+   "e": 21.78
+  },
+  {
+   "w": "sembilan",
+   "key": false,
+   "emoji": null,
+   "t": 21.86,
+   "e": 22.34
+  },
+  {
+   "w": "belas",
+   "key": false,
+   "emoji": null,
+   "t": 22.38,
+   "e": 22.58
+  },
+  {
+   "w": "ribu",
+   "key": false,
+   "emoji": null,
+   "t": 22.66,
+   "e": 22.9
+  },
+  {
+   "w": "derajat",
+   "key": true,
+   "emoji": null,
+   "t": 22.94,
+   "e": 23.24
+  },
+  {
+   "w": "celcius!",
+   "key": false,
+   "emoji": null,
+   "t": 23.28,
+   "e": 23.82
+  },
+  {
+   "w": "Bayangkan,",
+   "key": false,
+   "emoji": null,
+   "t": 24.24,
+   "e": 24.8
+  },
+  {
+   "w": "suhu",
+   "key": false,
+   "emoji": null,
+   "t": 25.22,
+   "e": 25.42
+  },
+  {
+   "w": "permukaan",
+   "key": false,
+   "emoji": null,
+   "t": 25.46,
+   "e": 25.86
+  },
+  {
+   "w": "matahari",
+   "key": true,
+   "emoji": null,
+   "t": 25.9,
+   "e": 26.3
+  },
+  {
+   "w": "saja",
+   "key": false,
+   "emoji": null,
+   "t": 26.36,
+   "e": 26.68
+  },
+  {
+   "w": "cuma",
+   "key": false,
+   "emoji": null,
+   "t": 26.74,
+   "e": 26.92
+  },
+  {
+   "w": "lima",
+   "key": false,
+   "emoji": null,
+   "t": 26.98,
+   "e": 27.18
+  },
+  {
+   "w": "ribu",
+   "key": false,
+   "emoji": null,
+   "t": 27.24,
+   "e": 27.42
+  },
+  {
+   "w": "lima",
+   "key": false,
+   "emoji": null,
+   "t": 27.46,
+   "e": 27.62
+  },
+  {
+   "w": "ratus",
+   "key": false,
+   "emoji": null,
+   "t": 27.66,
+   "e": 27.88
+  },
+  {
+   "w": "derajat.",
+   "key": true,
+   "emoji": null,
+   "t": 27.92,
+   "e": 28.36
+  },
+  {
+   "w": "Arc",
+   "key": false,
+   "emoji": null,
+   "t": 28.9,
+   "e": 29.08
+  },
+  {
+   "w": "flash",
+   "key": false,
+   "emoji": null,
+   "t": 29.14,
+   "e": 29.4
+  },
+  {
+   "w": "hampir",
+   "key": false,
+   "emoji": null,
+   "t": 29.46,
+   "e": 29.7
+  },
+  {
+   "w": "empat",
+   "key": false,
+   "emoji": null,
+   "t": 29.82,
+   "e": 30.1
+  },
+  {
+   "w": "kali",
+   "key": false,
+   "emoji": null,
+   "t": 30.16,
+   "e": 30.32
+  },
+  {
+   "w": "lebih",
+   "key": false,
+   "emoji": null,
+   "t": 30.36,
+   "e": 30.6
+  },
+  {
+   "w": "panas",
+   "key": true,
+   "emoji": null,
+   "t": 30.64,
+   "e": 30.92
+  },
+  {
+   "w": "dari",
+   "key": false,
+   "emoji": null,
+   "t": 30.96,
+   "e": 31.1
+  },
+  {
+   "w": "matahari!",
+   "key": false,
+   "emoji": null,
+   "t": 31.14,
+   "e": 31.6
+  },
+  {
+   "w": "Logam",
+   "key": false,
+   "emoji": null,
+   "t": 32.159,
+   "e": 32.439
+  },
+  {
+   "w": "tembaga",
+   "key": false,
+   "emoji": null,
+   "t": 32.479,
+   "e": 32.86
+  },
+  {
+   "w": "langsung",
+   "key": false,
+   "emoji": null,
+   "t": 32.92,
+   "e": 33.22
+  },
+  {
+   "w": "menguap,",
+   "key": true,
+   "emoji": null,
+   "t": 33.24,
+   "e": 33.66
+  },
+  {
+   "w": "meledak",
+   "key": false,
+   "emoji": null,
+   "t": 33.98,
+   "e": 34.4
+  },
+  {
+   "w": "jadi",
+   "key": false,
+   "emoji": null,
+   "t": 34.44,
+   "e": 34.6
+  },
+  {
+   "w": "gelombang",
+   "key": false,
+   "emoji": null,
+   "t": 34.62,
+   "e": 34.94
+  },
+  {
+   "w": "kejut",
+   "key": true,
+   "emoji": null,
+   "t": 34.98,
+   "e": 35.28
+  },
+  {
+   "w": "yang",
+   "key": false,
+   "emoji": null,
+   "t": 35.32,
+   "e": 35.42
+  },
+  {
+   "w": "membakar",
+   "key": false,
+   "emoji": null,
+   "t": 35.46,
+   "e": 35.98
+  },
+  {
+   "w": "dari",
+   "key": false,
+   "emoji": null,
+   "t": 36.02,
+   "e": 36.18
+  },
+  {
+   "w": "jarak",
+   "key": false,
+   "emoji": null,
+   "t": 36.24,
+   "e": 36.44
+  },
+  {
+   "w": "jauh!",
+   "key": true,
+   "emoji": null,
+   "t": 36.5,
+   "e": 36.76
+  },
+  {
+   "w": "Jebakan",
+   "key": false,
+   "emoji": null,
+   "t": 37.26,
+   "e": 37.6
+  },
+  {
+   "w": "kedua",
+   "key": false,
+   "emoji": null,
+   "t": 37.64,
+   "e": 38.0
+  },
+  {
+   "w": "adalah",
+   "key": false,
+   "emoji": null,
+   "t": 38.06,
+   "e": 38.32
+  },
+  {
+   "w": "step",
+   "key": false,
+   "emoji": null,
+   "t": 38.38,
+   "e": 38.64
+  },
+  {
+   "w": "potential",
+   "key": true,
+   "emoji": null,
+   "t": 38.7,
+   "e": 39.26
+  },
+  {
+   "w": "atau",
+   "key": false,
+   "emoji": null,
+   "t": 39.44,
+   "e": 39.66
+  },
+  {
+   "w": "tegangan",
+   "key": false,
+   "emoji": null,
+   "t": 39.72,
+   "e": 40.12
+  },
+  {
+   "w": "langkah.",
+   "key": true,
+   "emoji": null,
+   "t": 40.16,
+   "e": 40.5
+  },
+  {
+   "w": "Saat",
+   "key": false,
+   "emoji": null,
+   "t": 41.12,
+   "e": 41.36
+  },
+  {
+   "w": "kabel",
+   "key": false,
+   "emoji": null,
+   "t": 41.4,
+   "e": 41.66
+  },
+  {
+   "w": "tegangan",
+   "key": false,
+   "emoji": null,
+   "t": 41.7,
+   "e": 42.04
+  },
+  {
+   "w": "tinggi",
+   "key": false,
+   "emoji": null,
+   "t": 42.08,
+   "e": 42.32
+  },
+  {
+   "w": "jatuh",
+   "key": true,
+   "emoji": null,
+   "t": 42.4,
+   "e": 42.68
+  },
+  {
+   "w": "ke",
+   "key": false,
+   "emoji": null,
+   "t": 42.72,
+   "e": 42.78
+  },
+  {
+   "w": "tanah,",
+   "key": false,
+   "emoji": null,
+   "t": 42.86,
+   "e": 43.16
+  },
+  {
+   "w": "listrik",
+   "key": false,
+   "emoji": null,
+   "t": 43.48,
+   "e": 43.82
+  },
+  {
+   "w": "menyebar",
+   "key": false,
+   "emoji": null,
+   "t": 43.86,
+   "e": 44.28
+  },
+  {
+   "w": "membentuk",
+   "key": false,
+   "emoji": null,
+   "t": 44.34,
+   "e": 44.76
+  },
+  {
+   "w": "cincin",
+   "key": false,
+   "emoji": null,
+   "t": 44.84,
+   "e": 45.16
+  },
+  {
+   "w": "voltase.",
+   "key": true,
+   "emoji": null,
+   "t": 45.22,
+   "e": 45.76
+  },
+  {
+   "w": "Semakin",
+   "key": false,
+   "emoji": null,
+   "t": 46.24,
+   "e": 46.62
+  },
+  {
+   "w": "lebar",
+   "key": false,
+   "emoji": null,
+   "t": 46.66,
+   "e": 46.92
+  },
+  {
+   "w": "langkah",
+   "key": false,
+   "emoji": null,
+   "t": 46.96,
+   "e": 47.2
+  },
+  {
+   "w": "kakimu,",
+   "key": true,
+   "emoji": null,
+   "t": 47.22,
+   "e": 47.7
+  },
+  {
+   "w": "semakin",
+   "key": false,
+   "emoji": null,
+   "t": 48.0,
+   "e": 48.34
+  },
+  {
+   "w": "besar",
+   "key": false,
+   "emoji": null,
+   "t": 48.4,
+   "e": 48.76
+  },
+  {
+   "w": "beda",
+   "key": false,
+   "emoji": null,
+   "t": 48.8,
+   "e": 48.96
+  },
+  {
+   "w": "tegangan",
+   "key": true,
+   "emoji": null,
+   "t": 49.02,
+   "e": 49.38
+  },
+  {
+   "w": "yang",
+   "key": false,
+   "emoji": null,
+   "t": 49.4,
+   "e": 49.48
+  },
+  {
+   "w": "mengalir",
+   "key": false,
+   "emoji": null,
+   "t": 49.52,
+   "e": 49.92
+  },
+  {
+   "w": "menembus",
+   "key": false,
+   "emoji": null,
+   "t": 49.96,
+   "e": 50.28
+  },
+  {
+   "w": "tubuh!",
+   "key": true,
+   "emoji": null,
+   "t": 50.34,
+   "e": 50.66
+  },
+  {
+   "w": "Jadi",
+   "key": false,
+   "emoji": null,
+   "t": 51.12,
+   "e": 51.4
+  },
+  {
+   "w": "kalau",
+   "key": false,
+   "emoji": null,
+   "t": 51.46,
+   "e": 51.66
+  },
+  {
+   "w": "kamu",
+   "key": false,
+   "emoji": null,
+   "t": 51.7,
+   "e": 51.9
+  },
+  {
+   "w": "terjebak",
+   "key": false,
+   "emoji": null,
+   "t": 51.94,
+   "e": 52.32
+  },
+  {
+   "w": "dekat",
+   "key": false,
+   "emoji": null,
+   "t": 52.36,
+   "e": 52.56
+  },
+  {
+   "w": "kabel",
+   "key": false,
+   "emoji": null,
+   "t": 52.6,
+   "e": 52.82
+  },
+  {
+   "w": "jatuh,",
+   "key": true,
+   "emoji": null,
+   "t": 52.9,
+   "e": 53.24
+  },
+  {
+   "w": "jangan",
+   "key": false,
+   "emoji": null,
+   "t": 53.52,
+   "e": 53.8
+  },
+  {
+   "w": "lari",
+   "key": false,
+   "emoji": null,
+   "t": 53.84,
+   "e": 54.1
+  },
+  {
+   "w": "melangkah",
+   "key": false,
+   "emoji": null,
+   "t": 54.14,
+   "e": 54.48
+  },
+  {
+   "w": "lebar!",
+   "key": true,
+   "emoji": null,
+   "t": 54.52,
+   "e": 54.88
+  },
+  {
+   "w": "Rapatkan",
+   "key": false,
+   "emoji": null,
+   "t": 55.36,
+   "e": 55.84
+  },
+  {
+   "w": "kedua",
+   "key": false,
+   "emoji": null,
+   "t": 55.9,
+   "e": 56.1
+  },
+  {
+   "w": "telapak",
+   "key": false,
+   "emoji": null,
+   "t": 56.14,
+   "e": 56.42
+  },
+  {
+   "w": "kaki,",
+   "key": true,
+   "emoji": null,
+   "t": 56.48,
+   "e": 56.8
+  },
+  {
+   "w": "lalu",
+   "key": false,
+   "emoji": null,
+   "t": 57.08,
+   "e": 57.28
+  },
+  {
+   "w": "geser",
+   "key": false,
+   "emoji": null,
+   "t": 57.4,
+   "e": 57.74
+  },
+  {
+   "w": "perlahan",
+   "key": false,
+   "emoji": null,
+   "t": 57.82,
+   "e": 58.18
+  },
+  {
+   "w": "dengan",
+   "key": false,
+   "emoji": null,
+   "t": 58.22,
+   "e": 58.42
+  },
+  {
+   "w": "langkah",
+   "key": false,
+   "emoji": null,
+   "t": 58.46,
+   "e": 58.76
+  },
+  {
+   "w": "seret",
+   "key": true,
+   "emoji": null,
+   "t": 58.82,
+   "e": 59.06
+  },
+  {
+   "w": "rapat",
+   "key": false,
+   "emoji": null,
+   "t": 59.12,
+   "e": 59.46
+  },
+  {
+   "w": "atau",
+   "key": false,
+   "emoji": null,
+   "t": 59.74,
+   "e": 59.94
+  },
+  {
+   "w": "lompat",
+   "key": false,
+   "emoji": null,
+   "t": 60.0,
+   "e": 60.36
+  },
+  {
+   "w": "dua",
+   "key": false,
+   "emoji": null,
+   "t": 60.4,
+   "e": 60.52
+  },
+  {
+   "w": "kaki",
+   "key": false,
+   "emoji": null,
+   "t": 60.58,
+   "e": 60.78
+  },
+  {
+   "w": "bersamaan",
+   "key": true,
+   "emoji": null,
+   "t": 60.82,
+   "e": 61.32
+  },
+  {
+   "w": "menjauh",
+   "key": false,
+   "emoji": null,
+   "t": 61.36,
+   "e": 61.86
+  },
+  {
+   "w": "minimal",
+   "key": false,
+   "emoji": null,
+   "t": 61.92,
+   "e": 62.34
+  },
+  {
+   "w": "sepuluh",
+   "key": false,
+   "emoji": null,
+   "t": 62.4,
+   "e": 62.62
+  },
+  {
+   "w": "meter!",
+   "key": true,
+   "emoji": null,
+   "t": 62.68,
+   "e": 62.96
+  },
+  {
+   "w": "Di",
+   "key": false,
+   "emoji": null,
+   "t": 63.38,
+   "e": 63.46
+  },
+  {
+   "w": "standar",
+   "key": false,
+   "emoji": null,
+   "t": 63.5,
+   "e": 63.84
+  },
+  {
+   "w": "K3",
+   "key": true,
+   "emoji": null,
+   "t": 63.9,
+   "e": 64.28
+  },
+  {
+   "w": "kelistrikan",
+   "key": false,
+   "emoji": null,
+   "t": 64.319,
+   "e": 64.84
+  },
+  {
+   "w": "NFPA",
+   "key": false,
+   "emoji": null,
+   "t": 64.98,
+   "e": 65.56
+  },
+  {
+   "w": "tujuh",
+   "key": false,
+   "emoji": null,
+   "t": 65.62,
+   "e": 65.8
+  },
+  {
+   "w": "puluh",
+   "key": false,
+   "emoji": null,
+   "t": 65.86,
+   "e": 66.04
+  },
+  {
+   "w": "E,",
+   "key": true,
+   "emoji": null,
+   "t": 66.16,
+   "e": 66.26
+  },
+  {
+   "w": "teknisi",
+   "key": false,
+   "emoji": null,
+   "t": 66.62,
+   "e": 67.02
+  },
+  {
+   "w": "wajib",
+   "key": false,
+   "emoji": null,
+   "t": 67.12,
+   "e": 67.46
+  },
+  {
+   "w": "matikan",
+   "key": false,
+   "emoji": null,
+   "t": 67.52,
+   "e": 67.84
+  },
+  {
+   "w": "sumber",
+   "key": false,
+   "emoji": null,
+   "t": 67.88,
+   "e": 68.1
+  },
+  {
+   "w": "daya,",
+   "key": true,
+   "emoji": null,
+   "t": 68.18,
+   "e": 68.48
+  },
+  {
+   "w": "pasang",
+   "key": false,
+   "emoji": null,
+   "t": 68.84,
+   "e": 69.14
+  },
+  {
+   "w": "gembok",
+   "key": false,
+   "emoji": null,
+   "t": 69.16,
+   "e": 69.44
+  },
+  {
+   "w": "LOTO,",
+   "key": false,
+   "emoji": null,
+   "t": 69.5,
+   "e": 69.8
+  },
+  {
+   "w": "cek",
+   "key": false,
+   "emoji": null,
+   "t": 70.2,
+   "e": 70.34
+  },
+  {
+   "w": "tegangan",
+   "key": false,
+   "emoji": null,
+   "t": 70.4,
+   "e": 70.76
+  },
+  {
+   "w": "nol,",
+   "key": true,
+   "emoji": null,
+   "t": 70.86,
+   "e": 71.04
+  },
+  {
+   "w": "dan",
+   "key": false,
+   "emoji": null,
+   "t": 71.3,
+   "e": 71.44
+  },
+  {
+   "w": "kenakan",
+   "key": false,
+   "emoji": null,
+   "t": 71.5,
+   "e": 71.92
+  },
+  {
+   "w": "baju",
+   "key": false,
+   "emoji": null,
+   "t": 71.98,
+   "e": 72.2
+  },
+  {
+   "w": "tahan",
+   "key": false,
+   "emoji": null,
+   "t": 72.24,
+   "e": 72.46
+  },
+  {
+   "w": "busur",
+   "key": false,
+   "emoji": null,
+   "t": 72.5,
+   "e": 72.74
+  },
+  {
+   "w": "listrik",
+   "key": false,
+   "emoji": null,
+   "t": 72.78,
+   "e": 73.08
+  },
+  {
+   "w": "arc-rated",
+   "key": true,
+   "emoji": null,
+   "t": 73.16,
+   "e": 73.72
+  },
+  {
+   "w": "sebelum",
+   "key": false,
+   "emoji": null,
+   "t": 73.8,
+   "e": 74.18
+  },
+  {
+   "w": "membuka",
+   "key": false,
+   "emoji": null,
+   "t": 74.22,
+   "e": 74.52
+  },
+  {
+   "w": "panel!",
+   "key": true,
+   "emoji": null,
+   "t": 74.58,
+   "e": 74.92
+  },
+  {
+   "w": "Listrik",
+   "key": false,
+   "emoji": null,
+   "t": 75.32,
+   "e": 75.68
+  },
+  {
+   "w": "tidak",
+   "key": false,
+   "emoji": null,
+   "t": 75.72,
+   "e": 75.9
+  },
+  {
+   "w": "punya",
+   "key": false,
+   "emoji": null,
+   "t": 75.94,
+   "e": 76.14
+  },
+  {
+   "w": "bau,",
+   "key": true,
+   "emoji": null,
+   "t": 76.22,
+   "e": 76.5
+  },
+  {
+   "w": "tidak",
+   "key": false,
+   "emoji": null,
+   "t": 76.82,
+   "e": 77.0
+  },
+  {
+   "w": "bersuara,",
+   "key": false,
+   "emoji": null,
+   "t": 77.04,
+   "e": 77.58
+  },
+  {
+   "w": "tapi",
+   "key": false,
+   "emoji": null,
+   "t": 77.96,
+   "e": 78.18
+  },
+  {
+   "w": "tidak",
+   "key": false,
+   "emoji": null,
+   "t": 78.26,
+   "e": 78.58
+  },
+  {
+   "w": "pernah",
+   "key": false,
+   "emoji": null,
+   "t": 78.64,
+   "e": 78.98
+  },
+  {
+   "w": "memberi",
+   "key": false,
+   "emoji": null,
+   "t": 79.02,
+   "e": 79.28
+  },
+  {
+   "w": "kesempatan",
+   "key": false,
+   "emoji": null,
+   "t": 79.34,
+   "e": 79.8
+  },
+  {
+   "w": "kedua!",
+   "key": true,
+   "emoji": null,
+   "t": 79.84,
+   "e": 80.2
+  },
+  {
+   "w": "Bagikan",
+   "key": false,
+   "emoji": null,
+   "t": 80.78,
+   "e": 81.16
+  },
+  {
+   "w": "ilmu",
+   "key": false,
+   "emoji": null,
+   "t": 81.2,
+   "e": 81.4
+  },
+  {
+   "w": "ini",
+   "key": false,
+   "emoji": null,
+   "t": 81.46,
+   "e": 81.6
+  },
+  {
+   "w": "ke",
+   "key": false,
+   "emoji": null,
+   "t": 81.64,
+   "e": 81.7
+  },
+  {
+   "w": "rekan",
+   "key": false,
+   "emoji": null,
+   "t": 81.74,
+   "e": 81.94
+  },
+  {
+   "w": "teknisi",
+   "key": true,
+   "emoji": null,
+   "t": 82.0,
+   "e": 82.38
+  },
+  {
+   "w": "dan",
+   "key": false,
+   "emoji": null,
+   "t": 82.42,
+   "e": 82.52
+  },
+  {
+   "w": "keluargamu,",
+   "key": false,
+   "emoji": null,
+   "t": 82.58,
+   "e": 83.14
+  },
+  {
+   "w": "dan",
+   "key": false,
+   "emoji": null,
+   "t": 83.44,
+   "e": 83.58
+  },
+  {
+   "w": "follow",
+   "key": false,
+   "emoji": null,
+   "t": 83.68,
+   "e": 83.92
+  },
+  {
+   "w": "AkuKatiga",
+   "key": true,
+   "emoji": null,
+   "t": 83.98,
+   "e": 84.58
+  },
+  {
+   "w": "untuk",
+   "key": false,
+   "emoji": null,
+   "t": 84.66,
+   "e": 84.86
+  },
+  {
+   "w": "edukasi",
+   "key": false,
+   "emoji": null,
+   "t": 84.92,
+   "e": 85.38
+  },
+  {
+   "w": "K3",
+   "key": false,
+   "emoji": null,
+   "t": 85.48,
+   "e": 85.86
+  },
+  {
+   "w": "lainnya!",
+   "key": true,
+   "emoji": null,
+   "t": 85.9,
+   "e": 86.3
+  }
+ ]
+}

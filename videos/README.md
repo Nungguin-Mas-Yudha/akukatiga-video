@@ -8,7 +8,7 @@ Satu folder per video, mengikuti bentuk `template/videos/example`. Master video 
 |---|---|---|---|---|
 | [`suspension-trauma-harness`](suspension-trauma-harness/) | 83,7 s | 7 | `cover.jpg` | `03-suspension-trauma-harness-25d-60fps.mp4` |
 | [`bahaya-kompresor-angin`](bahaya-kompresor-angin/) | 87,8 s | 7 | `cover.jpg` | `03-bahaya-kompresor-angin-25d-60fps.mp4` |
-| [`arc-flash-step-potential`](arc-flash-step-potential/) | 87,2 s | 7 | `cover.jpg` | `02-arc-flash-step-potential-25d-60fps.mp4` |
+| [`arc-flash-step-potential`](arc-flash-step-potential/) | 87,2 s | 7 | `cover.jpg` | `03-arc-flash-step-potential-25d-60fps.mp4` |
 | [`sarung-tangan-mesin-bubut`](sarung-tangan-mesin-bubut/) | 87,2 s | 7 | `cover.jpg` | `02-sarung-tangan-mesin-bubut-25d-60fps.mp4` |
 | [`torpedo-tabung-gas-bengkel`](torpedo-tabung-gas-bengkel/) | 86,8 s | 7 | `cover.jpg` | `02-torpedo-tabung-gas-bengkel-25d-60fps.mp4` |
 
@@ -29,3 +29,4 @@ Dari root repo:
 node engine/full-visual/render.mjs <slug> --gl angle
 node engine/full-visual/scripts/check.py stage <slug> 6
 ```
+

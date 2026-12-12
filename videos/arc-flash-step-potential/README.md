@@ -19,6 +19,6 @@ node engine/full-visual/scripts/check.py stage arc-flash-step-potential 6
 |---|---|
 | `cover.jpg` | cover 1080×1920 |
 | `plans/caption-sosmed.txt` | caption Instagram, 2 baris + hashtag |
-| Release `videos-25d-2026-12-12` | master 60 fps `02-arc-flash-step-potential-25d-60fps.mp4` |
+| Release `videos-25d-2026-12-12` | master 60 fps `03-arc-flash-step-potential-25d-60fps.mp4` |
 
-Catatan QC: transisi masuk scene `matahari` (±24,0 s) masih memiliki 8 frame stage gelap sebelum matahari muncul.
+

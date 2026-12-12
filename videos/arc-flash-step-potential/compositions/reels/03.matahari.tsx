@@ -10,6 +10,7 @@ import {
   SparkShower25D,
   clamp,
   dampedOsc,
+  rand,
 } from "./parts";
 
 export const MatahariScene: React.FC = () => {
@@ -44,8 +45,30 @@ export const MatahariScene: React.FC = () => {
               <stop offset="55%" stopColor="#0284C7" stopOpacity={0.34 * arcExpand} />
               <stop offset="100%" stopColor="#07080F" stopOpacity="0" />
             </radialGradient>
+            <radialGradient id="af3-nebulaWarm" cx="24%" cy="52%" r="62%">
+              <stop offset="0%" stopColor="#7C2D12" stopOpacity="0.46" />
+              <stop offset="58%" stopColor="#431407" stopOpacity="0.18" />
+              <stop offset="100%" stopColor="#07080F" stopOpacity="0" />
+            </radialGradient>
+            <radialGradient id="af3-nebulaCool" cx="78%" cy="48%" r="64%">
+              <stop offset="0%" stopColor="#1E3A8A" stopOpacity="0.42" />
+              <stop offset="58%" stopColor="#0C1B3A" stopOpacity="0.16" />
+              <stop offset="100%" stopColor="#07080F" stopOpacity="0" />
+            </radialGradient>
           </defs>
           <rect width={1080} height={1080} fill="#07080F" />
+          <rect width={1080} height={1080} fill="url(#af3-nebulaWarm)" />
+          <rect width={1080} height={1080} fill="url(#af3-nebulaCool)" />
+          {Array.from({ length: 84 }).map((_, i) => (
+            <circle
+              key={`af3-star-${i}`}
+              cx={rand(i, 11) * 1080}
+              cy={rand(i, 23) * 1080}
+              r={0.7 + rand(i, 31) * 1.9}
+              fill={i % 6 === 0 ? "#FDE68A" : "#E2E8F0"}
+              opacity={0.18 + rand(i, 41) * 0.5}
+            />
+          ))}
           <rect width={1080} height={1080} fill="url(#af3-sunCorona)" />
           <rect width={1080} height={1080} fill="url(#af3-arcCorona)" />
         </svg>

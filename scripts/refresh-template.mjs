@@ -39,7 +39,7 @@ If a document and a skill disagree, the skill wins.
 
 \`\`\`text
 videos/<slug>/
-├── plans/                 script.txt, caption.txt, plan.md, research.md, reel.json,
+├── plans/                 script.txt, caption.txt, post-caption.txt, plan.md, research.md, reel.json,
 │                          words.json, voice.alignment.json, timeline-<format>.json
 ├── storyboard/
 │   ├── script/            storyboard-<format>.md, script-<format>.md
@@ -61,7 +61,7 @@ videos/<slug>/
 ## Start
 
 1. Copy the shape of \`videos/example/\` into \`videos/<slug>/\` (keep the empty folders, drop the placeholders).
-2. \`plans/script.txt\` = narration read by voice.py; \`plans/caption.txt\` = on-screen caption.
+2. \`plans/script.txt\` = narration read by voice.py; \`plans/caption.txt\` = on-screen caption; \`plans/post-caption.txt\` = upload caption in AkuKatiga emoji style (validate with \`node scripts/post-caption.mjs <slug> --check\`).
 3. \`npm install\`, then \`npm run studio -- <slug>\` to open the video in Remotion Studio.
 
 ## Not included

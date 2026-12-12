@@ -229,6 +229,17 @@ def stage_checks(base, n):
             say("ok", "caption.txt exists")
         else:
             say("WARN", "no plans/caption.txt: stage 1 writes the caption together with the script")
+        post_cap = plans / "post-caption.txt"
+        if not post_cap.exists() or not post_cap.read_text().strip():
+            say("WARN", "no plans/post-caption.txt: stage 1 also writes the AkuKatiga emoji upload caption (node scripts/post-caption.mjs <slug> --init)")
+        else:
+            ptext = post_cap.read_text().strip()
+            if "—" in ptext or "–" in ptext:
+                say("FAIL", "post-caption.txt has an em or en dash: banned on this channel")
+            elif not re.search(r"#[\w]+", ptext):
+                say("WARN", "post-caption.txt has no hashtags: AkuKatiga upload captions end with #AkuKatiga #K3 + topic tags")
+            else:
+                say("ok", f"post-caption.txt exists ({len(ptext.splitlines())} lines)")
 
     elif n == 2:
         voices = sorted(assets.glob("voice*.mp3")) if assets.is_dir() else []

@@ -52,3 +52,8 @@ Submodule aktif ([`videos/`](videos/README.md)):
 - [`sadap-lims`](videos/sadap-lims)
 - [`sertifikat-k3-palsu`](videos/sertifikat-k3-palsu)
 - [`what-if-jupiter`](videos/what-if-jupiter)
+- [$_](videos/suspension-trauma-harness)
+- [$_](videos/bahaya-kompresor-angin)
+- [$_](videos/arc-flash-step-potential)
+- [$_](videos/sarung-tangan-mesin-bubut)
+- [$_](videos/torpedo-tabung-gas-bengkel)

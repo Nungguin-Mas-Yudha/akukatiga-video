@@ -21,7 +21,7 @@ Di mana aturan format dan aturan teknis bertentangan, aturan format menang.
 
 | # | Tahap | Gerbang | Skill tahap |
 |---|---|---|---|
-| 1 | **Script** | naskah creator diterima apa adanya; jangan riset ulang isinya | [`references/01-script/SKILL.md`](references/01-script/SKILL.md) |
+| 1 | **Script** | naskah creator diterima apa adanya; jangan riset ulang isinya; tulis `plans/script.txt`, `plans/caption.txt` (layar), dan `plans/post-caption.txt` (unggah ber-emoji, lolos `post-caption.mjs --check`) | [`references/01-script/SKILL.md`](references/01-script/SKILL.md) |
 | 2 | **Voice + caption** | creator memilih suara; satu take utuh, jangan disambung; `check.py plan` lolos; semua baris `!` dari align selesai | [`references/02-voice/SKILL.md`](references/02-voice/SKILL.md) |
 | 3 | **Treatment + plan** | creator menyetujui hook, treatment, dan plan **dalam kata** sebelum ada pixel; tiap beat punya aktor dan tempat | [`references/03-treatment/SKILL.md`](references/03-treatment/SKILL.md) |
 | 4 | **Assets** — **wajib, tidak boleh dilewati** | `plans/assets.md` ada dan **setiap barisnya punya file nyata di `assets/`**; `assets/_sheet.jpg` ada dan creator sudah melihatnya; tiap objek punya referensi + lisensi; tidak ada gambar AI di layar | [`references/04-assets/SKILL.md`](references/04-assets/SKILL.md) |
@@ -59,8 +59,8 @@ Satu video satu folder di `videos/<slug>/`. Jangan mengarang folder baru; ikuti 
 
 ```text
 videos/<slug>/
-├── plans/          naskah & rencana: script.txt, caption.txt, plan.md, assets.md, research.md,
-│                   reel.json, voice.alignment.json, words.json, timeline-<format>.json
+├── plans/          naskah & rencana: script.txt, caption.txt, post-caption.txt, plan.md, assets.md,
+│                   research.md, reel.json, voice.alignment.json, words.json, timeline-<format>.json
 ├── storyboard/
 │   ├── script/     storyboard-<format>.md, script-<format>.md
 │   └── visual/     board per format, atau 01-<scene>.svg per scene
@@ -84,8 +84,7 @@ videos/<slug>/
 
 ## Aturan yang tidak boleh dilanggar
 
-- **Reels**: suara Ongky Himawan (ElevenLabs ID), narasi SAJA — tanpa musik, SFX, ambience. Caption maksimal
-  2 baris, tanpa em-dash. Maskot tangan bulat APAR. Detail: [`references/format/reels.md`](references/format/reels.md).
+- **Reels**: suara Ongky Himawan (ElevenLabs ID), narasi SAJA — tanpa musik, SFX, ambience. Bedakan dua file caption sejak Tahap 1: `plans/caption.txt` (layar, maks 2 baris, tanpa em-dash) dan `plans/post-caption.txt` (unggah bergaya AkuKatiga ber-emoji, validasi `post-caption.mjs --check`, tanpa em-dash). Maskot tangan bulat APAR. Detail: [`references/format/reels.md`](references/format/reels.md).
 - **Landscape**: 16:9, 18-25 menit, sumber jurnal dicatat, sound room, thumbnail. Detail:
   [`references/format/landscape.md`](references/format/landscape.md).
 - **Gambar**: setiap gambar yang tampil di-fetch atau digambar ulang dari referensi terukur. Tidak ada gambar

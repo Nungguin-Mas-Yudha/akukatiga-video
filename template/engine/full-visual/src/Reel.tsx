@@ -68,7 +68,7 @@ export const Reel: React.FC<ReelProps> = ({ slug, data, config, audio, guides, n
         {!film && !noCaption && <Caption />}
         {!film && <Chrome config={config.chrome} />}
         {!film && guides && <Guides />}
-        {audio && <Audio src={staticFile(audio)} pauseWhenBuffering={false} />}
+        {audio && <Audio src={audio.startsWith("blob:") ? audio : staticFile(audio)} pauseWhenBuffering={false} />}
       </AbsoluteFill>
     </ReelContext.Provider>
   );

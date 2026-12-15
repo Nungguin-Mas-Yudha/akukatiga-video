@@ -217,6 +217,35 @@ export default function App() {
     return () => query.removeEventListener("change", sync);
   }, []);
 
+  // Preload short voice tracks in one request. Embedded browsers may stall
+  // on byte ranges, and a regenerated take keeps the same filename.
+  const voicePath = track?.audio;
+  const [voice, setVoice] = useState<{path: string; src: string} | null>(null);
+  useEffect(() => {
+    setVoice(null);
+    if (!voicePath) return;
+    const controller = new AbortController();
+    let url: string | undefined;
+    const load = async () => {
+      const response = await fetch("/" + voicePath, {cache: "no-store", signal: controller.signal});
+      if (!response.ok) throw new Error("Voice HTTP " + response.status);
+      const file = await response.blob();
+      if (controller.signal.aborted) return;
+      url = URL.createObjectURL(file);
+      setVoice({path: voicePath, src: url});
+    };
+    load().catch((error) => {
+      if (!controller.signal.aborted) {
+        console.warn("Voice preload failed, using media URL", error);
+        setVoice({path: voicePath, src: voicePath});
+      }
+    });
+    return () => {
+      controller.abort();
+      if (url) URL.revokeObjectURL(url);
+    };
+  }, [voicePath]);
+  const prepared = voice?.path === voicePath ? voice?.src : undefined;
   // The Reel measures caption text with Figtree on its first frame and throws if the
   // face is still missing, so the player only mounts once the engine's fonts are in.
   useEffect(() => {
@@ -359,7 +388,7 @@ export default function App() {
       ref.removeEventListener("pause", onPause as never);
       ref.removeEventListener("ended", onPause as never);
     };
-  }, [timeline, track, initialFrame, fontsLoaded, playerNonce]);
+  }, [timeline, track, initialFrame, fontsLoaded, playerNonce, prepared]);
 
   const seekTo = (nextFrame: number) => {
     const clamped = Math.max(0, Math.min(timeline.frames - 1, Math.round(nextFrame)));
@@ -464,7 +493,7 @@ export default function App() {
     };
     el.addEventListener("webglcontextlost", onContextLost, true);
     return () => el.removeEventListener("webglcontextlost", onContextLost, true);
-  }, [fontsLoaded, track?.slug, track?.format]);
+  }, [fontsLoaded, track?.slug, track?.format, prepared]);
 
   // Keep UI play/pause state in sync after background tab throttling.
   useEffect(() => {
@@ -514,16 +543,16 @@ export default function App() {
             slug: track.slug,
             data: track.data as unknown as ReelData,
             config: track.config as unknown as ReelConfig,
-            audio: track.audio,
+            audio: prepared ?? track.audio,
             guides,
             noCaption,
             scenes: reels[`${track.slug}:${track.format}`] ?? reels[track.slug],
           }
         : null,
-    [track, guides, noCaption],
+    [track, guides, noCaption, prepared],
   );
 
-  if (!fontsLoaded) {
+  if (!fontsLoaded || (voicePath && !prepared)) {
     return (
       <Theme theme={editorTheme} mode="dark">
         <div className="app app-empty">

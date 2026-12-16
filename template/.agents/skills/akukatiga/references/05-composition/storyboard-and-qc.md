@@ -92,3 +92,7 @@ each side, so the seam can be judged too.
 - Running the comic test with the caption visible. The caption carries the story; the test is whether the pictures do.
 - Passing a check by gaming it (a constant flicker to raise "motion"). The motion must be the meaning moving.
 - Mapping a square texture (`1024×1024`) onto a non-square 3D `<planeGeometry>` without matching canvas aspect ratio or UV `repeat`/`offset` — text and logos stretch/squash (`gepeng`). Always verify 3D decal aspect ratios and recessed holes/wells against trims in close-up stills.
+
+## Optional semantic review
+
+For approved stills or a short silent clip, prioritize the [Semantic QC](../semantic-qc.md) rubric for stage 5. If unavailable, record SKIP and continue. It supplements the comic, surprise and rhythm tests; it never replaces the creator's browser review.

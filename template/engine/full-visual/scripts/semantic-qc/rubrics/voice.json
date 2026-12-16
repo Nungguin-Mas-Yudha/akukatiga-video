@@ -1,0 +1,24 @@
+[
+  {
+    "id": "natural",
+    "question": "Does the supplied Indonesian narration sound natural and intelligible?",
+    "requires": [
+      "audio"
+    ]
+  },
+  {
+    "id": "pronunciation",
+    "question": "Are technical terms pronounced intelligibly?",
+    "requires": [
+      "audio"
+    ]
+  },
+  {
+    "id": "script_match",
+    "question": "Does the audio follow the supplied narration without obvious omissions?",
+    "requires": [
+      "audio",
+      "text"
+    ]
+  }
+]

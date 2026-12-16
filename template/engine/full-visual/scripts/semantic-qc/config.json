@@ -1,0 +1,6 @@
+{
+  "model": "gemini-decision-1",
+  "pass_probability": 0.8,
+  "fail_probability": 0.2,
+  "min_confidence": 0.8
+}

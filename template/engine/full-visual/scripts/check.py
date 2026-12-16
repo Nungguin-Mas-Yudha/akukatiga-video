@@ -323,7 +323,7 @@ def stage_checks(base, n):
             say("FAIL", "no master in videos/<slug>/out/<day>/: render it before delivering")
         else:
             m = max(outs, key=lambda p: p.stat().st_mtime)
-            srcs = [p for p in base.rglob("*") if p.is_file() and p.suffix != ".mp4" and "out" not in p.parts]
+            srcs = [p for p in base.rglob("*") if p.is_file() and p.suffix != ".mp4" and "out" not in p.relative_to(base).parts and p.relative_to(base).parts[:2] != ("scratch", "semantic-qc")]
             newer = [p for p in srcs if p.stat().st_mtime > m.stat().st_mtime + 1]
             if newer:
                 say("FAIL", f"{m.relative_to(base)} is older than {newer[0].relative_to(base)}: render again")

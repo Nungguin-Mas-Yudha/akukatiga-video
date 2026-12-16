@@ -11,7 +11,8 @@
     "custom-editor": "vite --port=3400",
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build",
-    "preview": "vite preview --port=3000 --host=0.0.0.0"
+    "preview": "vite preview --port=3000 --host=0.0.0.0",
+    "judge": "node scripts/py.mjs engine/full-visual/scripts/semantic-qc/judge.py"
   },
   "dependencies": {
     "@astryxdesign/core": "^0.7.16",

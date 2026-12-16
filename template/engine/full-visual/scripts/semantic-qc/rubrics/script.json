@@ -1,0 +1,23 @@
+[
+  {
+    "id": "hook",
+    "question": "Does the opening create specific curiosity about the K3 topic rather than a generic teaser?",
+    "requires": [
+      "text"
+    ]
+  },
+  {
+    "id": "clarity",
+    "question": "Is the narration clear to a nontechnical Indonesian audience?",
+    "requires": [
+      "text"
+    ]
+  },
+  {
+    "id": "causality",
+    "question": "Does the script explain why the event or hazard happens rather than only stating the result?",
+    "requires": [
+      "text"
+    ]
+  }
+]

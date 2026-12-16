@@ -1,5 +1,7 @@
 # 4 — Assets
 
+**[Semantic QC visual](../semantic-qc.md) (opsional).** Setelah lembar aset diperbarui, prioritaskan `npm run judge -- <slug> --stage 4` dari root proyek untuk bukti yang diizinkan. Jika Decisions tidak tersedia, catat SKIP dan lanjutkan pemeriksaan biasa.
+
 **Gerbang mesin**: `node ../../scripts/py.mjs scripts/check.py stage <slug> 4` — harus `exit 0`.
 
 **Tahap wajib.** Tidak ada scene yang boleh ditulis sebelum tahap ini selesai. Lewat dari sini = kerja

@@ -57,3 +57,7 @@ Submodule aktif ([`videos/`](videos/README.md)):
 - [$_](videos/arc-flash-step-potential)
 - [$_](videos/sarung-tangan-mesin-bubut)
 - [$_](videos/torpedo-tabung-gas-bengkel)
+
+## Optional Semantic QC
+
+Prefer Gemini Decisions for assets (stage 4) and visual composition (stage 5) when accessible. Run `npm run judge -- <slug> --stage 4 --dry-run` to inspect the evidence and standard questions locally. Omit `--dry-run` to evaluate authorized evidence. Missing credentials or unavailable service yield advisory SKIP. See the [visual QC guide](.agents/skills/akukatiga/references/semantic-qc.md).

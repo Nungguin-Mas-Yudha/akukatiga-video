@@ -55,3 +55,6 @@ __pycache__/
 
 # build Vite (root app); dibangun di dalam image
 /dist/
+
+# Advisory semantic QC: local evidence reports and response cache
+/videos/*/scratch/semantic-qc/

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "actor_place",
+    "question": "Does each planned beat identify a concrete actor and place?",
+    "requires": [
+      "text"
+    ]
+  },
+  {
+    "id": "mechanism",
+    "question": "Does the planned visual show the mechanism rather than generic cards?",
+    "requires": [
+      "text"
+    ]
+  },
+  {
+    "id": "variety",
+    "question": "Do the planned beats vary visual ideas while retaining a thread object?",
+    "requires": [
+      "text"
+    ]
+  }
+]

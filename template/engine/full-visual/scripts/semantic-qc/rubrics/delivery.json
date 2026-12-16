@@ -1,0 +1,24 @@
+[
+  {
+    "id": "readability",
+    "question": "Is the finished clip visually readable on the intended display?",
+    "requires": [
+      "video"
+    ]
+  },
+  {
+    "id": "coherence",
+    "question": "Does the supplied clip communicate a coherent educational sequence?",
+    "requires": [
+      "video"
+    ]
+  },
+  {
+    "id": "audio",
+    "question": "Is the supplied final audio intelligible and not drowned out?",
+    "requires": [
+      "video",
+      "audio"
+    ]
+  }
+]

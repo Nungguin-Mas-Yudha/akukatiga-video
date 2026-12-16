@@ -53,6 +53,16 @@ Tahap 5 juga butuh `check.py render <slug> <mp4>`; tahap 6 memakai `check.py com
 - FAIL = berhenti dan perbaiki. WARN = dibaca, diputuskan, ditulis alasannya.
 - Pindah tahap tanpa menjalankan gerbang = kerja dianggap belum ada.
 
+## Semantic QC visual (prioritas, opsional)
+
+Di tahap 4 (aset) dan 5 (komposisi), prioritaskan `npm run judge` jika bukti siap dan diizinkan.
+Coba langsung sesuai [panduan QC visual](references/semantic-qc.md) tanpa menunggu permintaan khusus.
+Pakai pertanyaan baku. Agent hanya memilih bukti, tujuan visual dan penanda teks layar.
+Jika key, model, kuota atau jaringan tidak tersedia, catat SKIP dan lanjutkan QC biasa.
+Jangan menilai suara, naskah, treatment atau delivery dengan Decisions. Jangan mengunggah materi
+yang tidak diizinkan creator. Hasil bersifat advisory dan tidak menggantikan gerbang mesin,
+reviewer Opus atau keputusan creator.
+
 ## Struktur project (wajib)
 
 Satu video satu folder di `videos/<slug>/`. Jangan mengarang folder baru; ikuti `videos/example/`.

@@ -1,5 +1,7 @@
 # 5 — Composition
 
+**[Semantic QC visual](../semantic-qc.md) (opsional).** Untuk tiap adegan yang berubah, prioritaskan `npm run judge -- <slug> --stage 5 --scene <id> --input <file>` dari root proyek dengan bukti visual terbaru yang diizinkan. Isi `--context` dengan tujuan visual. Tambahkan `--overlay` bila ada teks utama. Jika Decisions tidak tersedia, catat SKIP dan lanjutkan pemeriksaan biasa.
+
 **Gerbang mesin**: `node ../../scripts/py.mjs scripts/check.py stage <slug> 5` — harus `exit 0`.
 
 **Prasyarat wajib** — cek dulu, jangan langsung menulis scene:

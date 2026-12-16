@@ -1,0 +1,58 @@
+[
+  {
+    "id": "focus",
+    "question": "Apakah pusat perhatian utama langsung jelas pada tiap momen?",
+    "yes": "Mata tertuju ke subjek atau hubungan antarobjek yang sedang dijelaskan. Fokus boleh berpindah antarbeat.",
+    "no": "Dekorasi atau beberapa elemen yang sama dominan mengalihkan mata dari aksi utama.",
+    "requires": ["visual"]
+  },
+  {
+    "id": "framing",
+    "question": "Apakah bagian yang diperlukan untuk memahami aksi terlihat di dalam bingkai?",
+    "yes": "Titik kontak atau perubahan utama terlihat jelas meski bagian lain sengaja dipotong.",
+    "no": "Tepi layar, teks atau objek depan menutupi bagian yang menjelaskan kejadian.",
+    "requires": ["visual"]
+  },
+  {
+    "id": "ground",
+    "question": "Apakah posisi subjek terhadap lingkungannya masuk akal?",
+    "yes": "Perspektif, tumpuan atau bayangan menjelaskan ruang. Diagram terisolasi boleh memakai latar polos.",
+    "no": "Contohnya, roda tampak melayang di atas jalan atau tubuh menembus kursi.",
+    "requires": ["visual"]
+  },
+  {
+    "id": "contrast",
+    "question": "Apakah batas subjek utama terbaca terhadap latar?",
+    "yes": "Kontur penting tetap terlihat pada ukuran tayang, termasuk pada adegan gelap.",
+    "no": "Latar ramai, silau atau bayangan menghilangkan batas subjek yang diperlukan.",
+    "requires": ["visual"]
+  },
+  {
+    "id": "legibility",
+    "question": "Apakah teks utama dapat dibaca pada ukuran tayang?",
+    "yes": "Huruf judul, caption atau label utama terbaca utuh tanpa memperbesar gambar.",
+    "no": "Huruf terlalu kecil, terpotong, bertumpuk atau menyatu dengan latar. Abaikan teks dekoratif.",
+    "requires": ["visual", "overlay"]
+  },
+  {
+    "id": "intent",
+    "question": "Apakah visual memperlihatkan inti kejadian yang disebut dalam konteks?",
+    "yes": "Posisi atau perubahan objek memperlihatkan kejadian itu meski teks ditutup.",
+    "no": "Hanya label yang menyebut kejadian atau visual justru memperlihatkan kejadian lain.",
+    "requires": ["visual", "intent"]
+  },
+  {
+    "id": "motion",
+    "question": "Apakah perubahan keadaan yang menjelaskan aksi bisa diikuti sepanjang klip?",
+    "yes": "Penonton dapat mengikuti apa yang berubah dari awal hingga akibatnya.",
+    "no": "Aksi hilang di antara potongan atau hanya kamera dan efek cahaya bergerak tanpa menunjukkan perubahan yang dimaksud.",
+    "requires": ["video"]
+  },
+  {
+    "id": "continuity",
+    "question": "Apakah gerakan objek konsisten dari waktu ke waktu?",
+    "yes": "Arah dan posisi dapat ditelusuri melewati gerak kamera atau pergantian sudut.",
+    "no": "Ada lompatan posisi, kedipan geometri atau anggota tubuh bergeser lepas tanpa alasan visual.",
+    "requires": ["video"]
+  }
+]

@@ -64,6 +64,10 @@ videos/<slug>/
 2. \`plans/script.txt\` = narration read by voice.py; \`plans/caption.txt\` = on-screen caption; \`plans/post-caption.txt\` = upload caption in AkuKatiga emoji style (validate with \`node scripts/post-caption.mjs <slug> --check\`).
 3. \`npm install\`, then \`npm run studio -- <slug>\` to open the video in Remotion Studio.
 
+## Optional Semantic QC
+
+Prefer Gemini Decisions for assets (stage 4) and visual composition (stage 5) when accessible. Run \`npm run judge -- <slug> --stage 4 --dry-run\` to inspect the evidence and standard questions locally. Omit \`--dry-run\` to evaluate authorized evidence. Missing credentials or unavailable service yield advisory SKIP. See the [visual QC guide](.agents/skills/akukatiga/references/semantic-qc.md).
+
 ## Not included
 
 - Finished videos and their media — each lives in its own repo under \`videos/\`.

@@ -1,0 +1,37 @@
+[
+  {
+    "id": "recognizable",
+    "question": "Apakah jenis setiap objek utama bisa dikenali dari bentuknya?",
+    "yes": "Siluet dan ciri khas membedakan objek tanpa membaca nama file.",
+    "no": "Objek utama tampak seperti bentuk generik yang bisa mewakili beberapa benda berbeda.",
+    "requires": ["image"]
+  },
+  {
+    "id": "proportions",
+    "question": "Apakah proporsi bagian dalam setiap objek masuk akal untuk gaya yang dipilih?",
+    "yes": "Perbandingan ukuran mendukung fungsi bagian tubuh atau komponen meski bentuk disederhanakan.",
+    "no": "Contohnya, lengan terlalu pendek untuk menjangkau pegangan atau roda tidak muat di ruang roda. Abaikan perbedaan skala antarubin.",
+    "requires": ["image"]
+  },
+  {
+    "id": "assembly",
+    "question": "Apakah bagian yang seharusnya tersambung terlihat menyatu?",
+    "yes": "Sambungan tubuh atau komponen terlihat utuh. Pemisahan pada diagram bongkar-pasang boleh disengaja.",
+    "no": "Ada celah, bagian melayang, atau tembus permukaan yang membuat susunan objek keliru.",
+    "requires": ["image"]
+  },
+  {
+    "id": "detail",
+    "question": "Apakah bagian yang menjelaskan fungsi objek dapat dibedakan dari permukaan di sekitarnya?",
+    "yes": "Bentuk, warna atau pencahayaan memisahkan bagian penting seperti tombol, sambungan atau tepi komponen.",
+    "no": "Bagian penting melebur dengan badan objek akibat material seragam, silau atau bayangan.",
+    "requires": ["image"]
+  },
+  {
+    "id": "fit",
+    "question": "Apakah bentuk objek yang ditampilkan sesuai dengan deskripsi pasangannya?",
+    "yes": "Ciri pembeda yang disebut pada deskripsi terlihat pada objek terkait.",
+    "no": "Ciri visual bertentangan dengan deskripsi. Jangan menilai lisensi atau menyimpulkan objek di luar sampel hilang.",
+    "requires": ["image", "text"]
+  }
+]

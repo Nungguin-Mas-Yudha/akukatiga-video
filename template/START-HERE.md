@@ -5,7 +5,7 @@ empty folder skeleton for a new video.
 
 ## Read first
 
-- `.agents/skills/akukatiga/SKILL.md` — the workflow: six stages, each linking its own folder.
+- `.agents/skills/akukatiga/SKILL.md` — the workflow: seven stages, each linking its own folder (script to thumbnail/cover).
 - `.agents/skills/akukatiga/references/<NN-stage>/SKILL.md` — the step to do next; open one stage at a time.
 - `videos/example/README.md` — the folder a new video copies, with the expected file names.
 - `README.md` — channel overview, commands, standard structure.
@@ -25,7 +25,8 @@ videos/<slug>/
 ├── compositions/
 │   ├── reels/index.tsx    scene list, 9:16
 │   └── landscape/index.tsx scene list, 16:9
-├── scratch/               stills and experiments, local only
+├── scratch/               stills, cover sources, and experiments, local only
+├── cover.jpg              final Reels/Shorts cover (1080x1920), stage 7 gate
 └── README.md
 ```
 
@@ -42,12 +43,12 @@ videos/<slug>/
 2. `plans/script.txt` = narration read by voice.py; `plans/caption.txt` = on-screen caption; `plans/post-caption.txt` = upload caption in AkuKatiga emoji style (validate with `node scripts/post-caption.mjs <slug> --check`).
 3. `npm install`, then `npm run studio -- <slug>` to open the video in Remotion Studio.
 
+## Optional Semantic QC
+
+Prefer Gemini Decisions for assets (stage 4), visual composition (stage 5), and thumbnail/cover (stage 7) when accessible. Run `npm run judge -- <slug> --stage 4 --dry-run` to inspect the evidence and standard questions locally. Omit `--dry-run` to evaluate authorized evidence. Missing credentials or unavailable service yield advisory SKIP. See the [visual QC guide](.agents/skills/akukatiga/references/semantic-qc.md).
+
 ## Not included
 
 - Finished videos and their media — each lives in its own repo under `videos/`.
 - `node_modules`, `dist`, `.keyframes`, `.env*`.
 - Rendered files: `render.mjs` creates `out/` on demand.
-
-## Optional Semantic QC
-
-Prefer Gemini Decisions for assets (stage 4) and visual composition (stage 5) when accessible. Run `npm run judge -- <slug> --stage 4 --dry-run` to inspect the evidence and standard questions locally. Omit `--dry-run` to evaluate authorized evidence. Missing credentials or unavailable service yield advisory SKIP. See the [visual QC guide](.agents/skills/akukatiga/references/semantic-qc.md).

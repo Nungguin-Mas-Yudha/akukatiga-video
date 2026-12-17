@@ -37,6 +37,13 @@ def pace(reel, d, targets=None):
     """his voice rule (2026-10-21, touchscreen): 3.3 to 3.5 words a second, a 0.30 s breath at each paragraph start,
     every other pause 0.2 s. Paragraph starts come from the blank lines of script.txt."""
     targets = targets or [(PACE, "a reel")]
+    # Per-video override for an approved channel voice/language. Keep historical
+    # defaults for all existing reels; never change audio to satisfy English WPS.
+    config_path = reel / "reel.json"
+    if config_path.exists():
+        override = json.loads(config_path.read_text()).get("qc", {}).get("paceWps")
+        if isinstance(override, list) and len(override) == 2 and all(isinstance(x, (int, float)) for x in override) and 0 < override[0] <= override[1]:
+            targets = [(tuple(override), "explicit reel voice/language target")]
     words, dur = d["words"], d["duration"]
     rate = len(words) / dur
     ok = any(lo <= round(rate, 1) <= hi for (lo, hi), _ in targets)
@@ -323,7 +330,18 @@ def stage_checks(base, n):
             say("FAIL", "no master in videos/<slug>/out/<day>/: render it before delivering")
         else:
             m = max(outs, key=lambda p: p.stat().st_mtime)
-            srcs = [p for p in base.rglob("*") if p.is_file() and p.suffix != ".mp4" and "out" not in p.relative_to(base).parts and p.relative_to(base).parts[:2] != ("scratch", "semantic-qc")]
+            # Compare against actual render inputs, not post-render QC evidence, cover, logs, or reports.
+            # A newly written still or semantic report must not invalidate an otherwise fresh master.
+            def is_render_input(p):
+                parts = p.relative_to(base).parts
+                if parts[0] in ("compositions", "composition"):
+                    return p.suffix in (".ts", ".tsx", ".js", ".jsx", ".css", ".json")
+                if parts[0] == "assets":
+                    return len(parts) > 1 and not parts[1].startswith("_")
+                if parts[0] == "plans":
+                    return p.name in ("words.json", "reel.json") or p.name.startswith(("timeline-", "reel-"))
+                return False
+            srcs = [p for p in base.rglob("*") if p.is_file() and is_render_input(p)]
             newer = [p for p in srcs if p.stat().st_mtime > m.stat().st_mtime + 1]
             if newer:
                 say("FAIL", f"{m.relative_to(base)} is older than {newer[0].relative_to(base)}: render again")
@@ -361,8 +379,61 @@ def stage_checks(base, n):
                     say("ok", f"post-caption.txt: {len(ptext.splitlines())} lines")
         say("WARN", "loudness is normalized by render.mjs to -14 LUFS / -1.5 dBTP: confirm on the final file with ffmpeg ebur128")
 
+    elif n == 7:
+        has_reels = (base / "compositions" / "reels" / "index.tsx").is_file() or (base / "composition" / "index.tsx").is_file()
+        has_landscape = (base / "compositions" / "landscape" / "index.tsx").is_file()
+        cover_candidates = [p for p in (base / "cover.jpg", base / "cover.jpeg", base / "cover.png") if p.is_file()]
+        thumbs_dir = base / "thumbs"
+        thumb_files = sorted(
+            p for p in thumbs_dir.iterdir()
+            if p.is_file() and p.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")
+        ) if thumbs_dir.is_dir() else []
+
+        def probe_image_size(img_path):
+            r = subprocess.run(
+                ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=s=x:p=0", str(img_path)],
+                capture_output=True, text=True
+            )
+            dims = r.stdout.strip().split("x")
+            if len(dims) == 2 and dims[0].isdigit() and dims[1].isdigit():
+                return int(dims[0]), int(dims[1])
+            return 0, 0
+
+        if has_reels or not has_landscape:
+            if not cover_candidates:
+                say("FAIL", "no cover.jpg in videos/<slug>/: render the 9:16 Reels cover (1080x1920) before finishing stage 7")
+            else:
+                cover = cover_candidates[0]
+                size_kb = cover.stat().st_size / 1024
+                if size_kb < 10:
+                    say("FAIL", f"{cover.name} is only {size_kb:.1f} KB: likely blank or placeholder")
+                else:
+                    w, h = probe_image_size(cover)
+                    if w and h:
+                        ratio = w / h
+                        if abs(ratio - (9 / 16)) > 0.05:
+                            say("FAIL", f"{cover.name} is {w}x{h} (not 9:16 vertical): Reels cover must be 1080x1920")
+                        else:
+                            say("ok", f"cover {cover.name}: {w}x{h}, {size_kb:.0f} KB")
+                    else:
+                        say("ok", f"cover {cover.name}: {size_kb:.0f} KB")
+
+        if has_landscape:
+            if not thumb_files and not cover_candidates:
+                say("FAIL", "no landscape thumbnails in videos/<slug>/thumbs/ (1280x720): generate at least 1 thumbnail for stage 7")
+            elif thumb_files:
+                valid = 0
+                for tf in thumb_files:
+                    w, h = probe_image_size(tf)
+                    if w and h and abs((w / h) - (16 / 9)) <= 0.05:
+                        valid += 1
+                if valid == 0:
+                    say("FAIL", "landscape thumbs/ has no 16:9 (1280x720) images")
+                else:
+                    say("ok", f"landscape thumbnails: {valid} valid 16:9 file(s) in thumbs/")
+
     else:
-        sys.exit("check.py stage <slug> <1-6>")
+        sys.exit("check.py stage <slug> <1-7>")
 
 
 def stage(slug, n):

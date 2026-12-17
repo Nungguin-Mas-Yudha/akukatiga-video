@@ -2,9 +2,8 @@
 
 **Gerbang mesin**: `node ../../scripts/py.mjs scripts/check.py stage <slug> 6` — harus `exit 0`.
 
-**Tujuan**: satu master per format yang sudah dinormalisasi, plus caption unggah bergaya AkuKatiga dan cover untuk unggah.
-**Masuk**: semua scene `disetujui`. **Keluar**: `out/YYYY-MM-DD/NN-<slug>.mp4`, `plans/post-caption.txt` (disalin sebagai `caption.txt` di `workspace/output/<folder>/`),
-`cover.jpg`; untuk 16:9 ditambah thumbnail dan `description.md`.
+**Tujuan**: satu master per format yang sudah dinormalisasi, plus caption unggah bergaya AkuKatiga (pembuatan cover/thumbnail final dilanjutkan di [Tahap 7 — Thumbnail / Cover](../07-thumbnail/SKILL.md)).
+**Masuk**: semua scene `disetujui`. **Keluar**: `out/YYYY-MM-DD/NN-<slug>.mp4`, `plans/post-caption.txt` (disalin sebagai `caption.txt` di `workspace/output/<folder>/`); untuk 16:9 ditambah `description.md`. Cover/thumbnail final (`cover.jpg` / `thumbs/`) diverifikasi di Tahap 7.
 
 **Gerbang**: loudness sekitar -14 LUFS, true peak maksimal -1 dBTP, kedua cek lolos pada file final; master
 per format, bukan crop; setiap kredit lisensi yang diminta ada di `post-caption.txt` / `description.md`; tidak ada em-dash (`—`).

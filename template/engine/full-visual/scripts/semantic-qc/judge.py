@@ -14,13 +14,14 @@ from prompts import build_context, compile_checks
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[3]
-STAGES = {4: "assets", 5: "composition"}
-DEFAULTS = {4: ["plans/assets.md", "assets/_sheet.jpg"], 5: []}
+STAGES = {4: "assets", 5: "composition", 7: "thumbnail"}
+RUBRIC_MAP = {4: "assets", 5: "composition", 7: "composition"}
+DEFAULTS = {4: ["plans/assets.md", "assets/_sheet.jpg"], 5: [], 7: ["cover.jpg"]}
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("slug")
-    parser.add_argument("--stage", type=int, choices=range(1, 7), default=5)
+    parser.add_argument("--stage", type=int, choices=range(1, 8), default=5)
     parser.add_argument("--format", choices=("reels", "landscape"), default="reels")
     parser.add_argument("--scene", help="Scene ID for a scoped report")
     parser.add_argument("--input", action="append", default=[], help="Evidence path relative to video folder; repeat in chronological order")
@@ -32,7 +33,7 @@ def main(argv=None):
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", args.slug) or (args.scene and not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", args.scene)):
         parser.error("Invalid slug or scene ID")
     if args.stage not in STAGES:
-        print("SKIP: semantic QC applies only to assets (4) and composition (5)")
+        print("SKIP: semantic QC applies only to assets (4), composition (5), and thumbnail (7)")
         return 0
     base = PROJECT / "videos" / args.slug
     if not base.is_dir():
@@ -61,7 +62,7 @@ def main(argv=None):
     if not key and not args.dry_run:
         return skip("No Gemini API key configured")
     config = json.loads((HERE / "config.json").read_text())
-    rubric = json.loads((HERE / "rubrics" / f"{STAGES[args.stage]}.json").read_text())
+    rubric = json.loads((HERE / "rubrics" / f"{RUBRIC_MAP[args.stage]}.json").read_text())
     defaults = [p for p in DEFAULTS[args.stage] if (base / p).is_file()]
     # Explicit inputs replace defaults: the operator knows exactly what will be sent.
     paths = args.input or defaults

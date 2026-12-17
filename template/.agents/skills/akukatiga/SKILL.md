@@ -1,6 +1,6 @@
 ---
 name: akukatiga
-description: "Produksi video AkuKatiga (K3): workflow enam tahap untuk Reels 9:16 dan landscape 16:9, dari naskah sampai master. Aturan channel, aset, komposisi, dan serah-terima."
+description: "Produksi video AkuKatiga (K3): workflow tujuh tahap untuk Reels 9:16 dan landscape 16:9, dari naskah sampai master dan thumbnail/cover. Aturan channel, aset, komposisi, serah-terima, dan cover."
 ---
 
 # AkuKatiga
@@ -27,6 +27,7 @@ Di mana aturan format dan aturan teknis bertentangan, aturan format menang.
 | 4 | **Assets** — **wajib, tidak boleh dilewati** | `plans/assets.md` ada dan **setiap barisnya punya file nyata di `assets/`**; `assets/_sheet.jpg` ada dan creator sudah melihatnya; tiap objek punya referensi + lisensi; tidak ada gambar AI di layar | [`references/04-assets/SKILL.md`](references/04-assets/SKILL.md) |
 | 5 | **Composition** | **tidak mulai sebelum `plans/assets.md` lengkap** dan tiap scene menyebut objek yang ada di daftar itu. pass 1: 8-12 detik tersulit dulu, `check.py render` lolos, satu reviewer Opus, creator setuju. pass 2: sisanya, cek mesin per scene, kurasi di browser dengan suara, status `belum direview`/`revisi`/`disetujui` | [`references/05-composition/SKILL.md`](references/05-composition/SKILL.md) |
 | 6 | **Sound + deliver** | loudness sekitar -14 LUFS, true peak maksimal -1 dBTP, kedua cek lolos pada file final; master per format, bukan crop | [`references/06-deliver/SKILL.md`](references/06-deliver/SKILL.md) |
+| 7 | **Thumbnail / Cover** | `cover.jpg` (Reels 1080×1920) dan/atau `thumbs/` (Landscape 1280×720) dirender dari aset/scene video asli tanpa AI, terbaca pada lebar 168 px, aman zona grid, lolos `check.py stage <slug> 7` | [`references/07-thumbnail/SKILL.md`](references/07-thumbnail/SKILL.md) |
 
 Tiap `SKILL.md` tahap berisi tujuan, masukan/keluaran, gerbang, dan daftar file yang relevan untuk tahap itu
 saja. File teknis yang dipakai beberapa tahap tinggal di folder tahap tempat ia pertama dipakai; jangan
@@ -43,6 +44,7 @@ node ../../scripts/py.mjs scripts/check.py stage <slug> 3   # treatment.md + pla
 node ../../scripts/py.mjs scripts/check.py stage <slug> 4   # plans/assets.md: tiap baris punya file + sumber + lisensi
 node ../../scripts/py.mjs scripts/check.py stage <slug> 5   # compositions/<format>/index.tsx, scene terdaftar
 node ../../scripts/py.mjs scripts/check.py stage <slug> 6   # master di out/, caption, durasi cocok
+node ../../scripts/py.mjs scripts/check.py stage <slug> 7   # cover.jpg / thumbs/ ada, dimensi & rasio sesuai format
 ```
 
 Tahap 5 juga butuh `check.py render <slug> <mp4>`; tahap 6 memakai `check.py compare` untuk reviewer kedua.
@@ -55,7 +57,7 @@ Tahap 5 juga butuh `check.py render <slug> <mp4>`; tahap 6 memakai `check.py com
 
 ## Semantic QC visual (prioritas, opsional)
 
-Di tahap 4 (aset) dan 5 (komposisi), prioritaskan `npm run judge` jika bukti siap dan diizinkan.
+Di tahap 4 (aset), 5 (komposisi), dan 7 (thumbnail/cover), prioritaskan `npm run judge` jika bukti siap dan diizinkan.
 Coba langsung sesuai [panduan QC visual](references/semantic-qc.md) tanpa menunggu permintaan khusus.
 Pakai pertanyaan baku. Agent hanya memilih bukti, tujuan visual dan penanda teks layar.
 Jika key, model, kuota atau jaringan tidak tersedia, catat SKIP dan lanjutkan QC biasa.
@@ -76,8 +78,9 @@ videos/<slug>/
 │   └── visual/     board per format, atau 01-<scene>.svg per scene
 ├── assets/         media video ini = --public-dir: voice.mp3, foto, footage, aset 3D (datar)
 ├── compositions/   scene per format: reels/ dan landscape/, masing-masing punya index.tsx
-├── scratch/        still, percobaan, cover — bukan hasil final
-├── references.md   cacat referensi: kandidat, sumber, lisensi, cek rasio per objek
+├── scratch/        still, percobaan, cover source — bukan hasil final
+├── cover.jpg       cover final Reels/Shorts (1080×1920), gerbang tahap 7
+├── references.md   catatan referensi: kandidat, sumber, lisensi, cek rasio per objek
 └── README.md       ringkasan video + perintah render
 ```
 

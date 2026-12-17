@@ -1,6 +1,6 @@
 # Semantic QC visual dengan Gemini Decisions
 
-Prioritaskan setelah bukti tahap 4 dan 5 siap. Hasilnya opsional. Tahap 1, 2, 3 dan 6
+Prioritaskan setelah bukti tahap 4, 5, dan 7 siap. Hasilnya opsional. Tahap 1, 2, 3 dan 6
 langsung SKIP sebelum membaca bukti. Pemeriksaan teknis dan review creator tetap berlaku.
 
 ## Cara kerja agent
@@ -8,8 +8,8 @@ langsung SKIP sebelum membaca bukti. Pemeriksaan teknis dan review creator tetap
 1. Pilih bukti terbaru yang diizinkan. Tahap 4 memakai `assets/_sheet.jpg` dan
    `plans/assets.md` jika tersedia. Periksa aset sulit secara terpisah agar cacat kecil terlihat.
    Tahap 5 memakai satu adegan per laporan. Pilih frame sebelum, saat dan sesudah aksi
-   secara kronologis atau klip pendek untuk menilai gerak. Periksa cover terpisah dengan
-   `--scene cover --overlay`. Jangan gabungkan versi lama dan baru.
+   secara kronologis atau klip pendek untuk menilai gerak. Tahap 7 memeriksa cover/thumbnail
+   final dengan `--stage 7 --scene cover --input cover.jpg --overlay`. Jangan gabungkan versi lama dan baru.
 2. Gunakan rubrik baku. Untuk komposisi, isi `--context` dengan satu kalimat
    **subjek + aksi + hasil yang seharusnya terlihat**. Hindari pujian, putusan,
    permintaan meloloskan dan pertanyaan tambahan. Tambahkan `--overlay` hanya jika
@@ -21,6 +21,7 @@ langsung SKIP sebelum membaca bukti. Pemeriksaan teknis dan review creator tetap
 npm run judge -- <slug> --stage 4
 npm run judge -- <slug> --stage 5 --scene hook --format reels --input scratch/stills/t_002.66.png --overlay --context "Airbag mengembang di antara wajah pengemudi dan setir."
 npm run judge -- <slug> --stage 5 --scene hook --input scratch/hook.mp4 --overlay --context "Pengemudi bergerak maju hingga kepala menyentuh bantalan."
+npm run judge -- <slug> --stage 7 --scene cover --format reels --input cover.jpg --overlay --context "Cover vertikal menampilkan objek hero utama dengan teks singkat yang terbaca jelas."
 ```
 
 4. Jika ada REVISE atau REVIEW, cek sendiri bukti terhadap kriteria terkait.

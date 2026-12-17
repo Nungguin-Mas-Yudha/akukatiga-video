@@ -42,4 +42,4 @@ video yang sudah memuat slug-nya. Slug huruf kecil, `kebab-case`, tanpa tanggal.
 
 ## Optional Semantic QC
 
-Prefer Gemini Decisions for assets (stage 4) and visual composition (stage 5) when accessible. Run `npm run judge -- <slug> --stage 4 --dry-run` to inspect the evidence and standard questions locally. Omit `--dry-run` to evaluate authorized evidence. Missing credentials or unavailable service yield advisory SKIP. See the [visual QC guide](template/.agents/skills/akukatiga/references/semantic-qc.md).
+Prefer Gemini Decisions for assets (stage 4), visual composition (stage 5), and thumbnail/cover (stage 7) when accessible. Run `npm run judge -- <slug> --stage 4 --dry-run` to inspect the evidence and standard questions locally. Omit `--dry-run` to evaluate authorized evidence. Missing credentials or unavailable service yield advisory SKIP. See the [visual QC guide](template/.agents/skills/akukatiga/references/semantic-qc.md).
